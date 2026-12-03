@@ -1,3 +1,7 @@
+//A FAIRE: 
+//Ajouter un animation GSAP pour la transition de l'état de sommeil à l'état de réveil (NICO)
+//Creer des bels visuels pour l'état de sommeil (NICO)
+
 import { useState } from 'react';
 
 export default function Sleep({ setRecoltesJour }) {
