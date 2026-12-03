@@ -43,9 +43,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour }) {
                 <li>Pierres {pierres}</li>
                 <li>Cordes {cordes}</li>
             </ul>
-            <button onClick={recolterBois} disabled={boisRecoltesJour >= 4}>Récolter du bois</button>
-            <button onClick={recolterFibres} disabled={fibresRecolteesJour >= 4}>Récolter des fibres</button>
-            <button onClick={recolterPierres} disabled={pierresRecolteesJour >= 2}>Récolter de la pierre</button>
+            
             <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
             <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
             <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
