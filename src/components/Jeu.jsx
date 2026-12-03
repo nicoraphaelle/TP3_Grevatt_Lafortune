@@ -30,22 +30,32 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
         setCordes(quantitePrecedente => quantitePrecedente + 1);
     }
     return (
-        <div>
+        <main>
             <h1>Une nouvelle vie sur l'île</h1>
-            <h2>Inventaire</h2>
-            
-            <ul>
-                <li>Bois {bois}</li> 
-                <li>Fibres {fibres}</li>
-                <li>Pierres {pierres}</li>
-                <li>Cordes {cordes}</li>
-            </ul>
+            <div className="gameHUD">
+                <div className="inventaire">
+                    <h2>Inventaire</h2>
+                    <ul className="ressources">
+                        <li>Bois {bois}</li> 
+                        <li>Fibres {fibres}</li>
+                        <li>Pierres {pierres}</li>
+                        <li>Cordes {cordes}</li>
+                    </ul>
+                </div>
+                <div className="container">
+                    
+                    <div className="actionBar">
+                        <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
+                        <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
+                        <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
+                        <Link to="/abri">Aller à l'abri</Link>
+                    </div>
 
-            <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
-            <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
-            <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
-            <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
-            <Link to="/abri">Aller à l'abri</Link>
-        </div>
+                    <div className= "canvasPlaceholder">
+                    </div>
+                </div>
+                
+            </div>
+        </main>
     );
 }
