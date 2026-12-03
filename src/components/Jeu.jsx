@@ -7,6 +7,7 @@ export default function Jeu() {
     const [boisRecoltesJour, setBoisRecoltesJour] = useState(0);
     const [fibresRecolteesJour, setFibresRecolteesJour] = useState(0);
     const [pierresRecolteesJour, setPierresRecolteesJour] = useState(0);
+    const [cordes, setCordes] = useState(0);
 
     function recolterBois() {
         if (boisRecoltesJour >= 4) { return; }
@@ -26,19 +27,26 @@ export default function Jeu() {
         setPierresRecolteesJour(quantitePrecedente => quantitePrecedente + 1);
     }
 
+    function fabriquerCorde() {
+        if (fibres < 2) {return; }
+        setFibres(quantitePrecedente => quantitePrecedente - 2);
+        setCordes(quantitePrecedente => quantitePrecedente + 1);
+    }
     return (
         <div>
             <h1>Une nouvelle vie sur l'île</h1>
             <h2>Inventaire</h2>
 
             <ul>
-                <li>Bois {bois}</li>
+                <li>Bois {bois}</li> 
                 <li>Fibres {fibres}</li>
                 <li>Pierres {pierres}</li>
+                <li>Cordes {cordes}</li>
             </ul>
             <button onClick={recolterBois} disabled={boisRecoltesJour >= 4}>Récolter du bois</button>
             <button onClick={recolterFibres} disabled={fibresRecolteesJour >= 4}>Récolter des fibres</button>
             <button onClick={recolterPierres} disabled={pierresRecolteesJour >= 2}>Récolter de la pierre</button>
+            <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
         </div>
     );
 }
