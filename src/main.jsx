@@ -18,12 +18,18 @@ function AppRoutes() {
   const [fibres, setFibres] = useState(0);
   const [pierres, setPierres] = useState(0);
   const [cordes, setCordes] = useState(0);
+  const [cordeDecouverte, setCordeDecouverte] = useState(false);
+  const [constructionsDecouvertes, setConstructionsDecouvertes] = useState(false);
 
   return (
     <Routes>
       <Route
         path="/"
-        element={<App recoltesJour={recoltesJour} setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois} fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes} setCordes={setCordes} />}
+        element={<App recoltesJour={recoltesJour} setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois}
+          fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes} setCordes={setCordes}
+          cordeDecouverte={cordeDecouverte} setCordeDecouverte={setCordeDecouverte} constructionsDecouvertes={constructionsDecouvertes}
+          setConstructionsDecouvertes={setConstructionsDecouvertes}
+      />}
       />
       <Route
         path="/abri"
