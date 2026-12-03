@@ -1,12 +1,9 @@
-import { useState } from "react";
+import { Link } from "react-router";
 
 //@MAXIME: fonction recoltesJour remplaces les fonctions boisRecoltesJour, fibresRecoltesJour et pierresRecoltesJour (NICO)
 //@MAXIME: neccessaire pour donne accès à l'état de recoltesJour et le modi dans le composant Sleep (NICO)
-export default function Jeu({ recoltesJour, setRecoltesJour }) {
-    const [bois, setBois] = useState(0);
-    const [fibres, setFibres] = useState(0);
-    const [pierres, setPierres] = useState(0);
-    const [cordes, setCordes] = useState(0);
+export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes, setCordes}) {
+
 
     //ces trois fonctions permettent de récolter les ressources de l'île, mais seulement jusqu'à un certain nombre par jour (NICO)
     function recolterBois() {
@@ -43,11 +40,12 @@ export default function Jeu({ recoltesJour, setRecoltesJour }) {
                 <li>Pierres {pierres}</li>
                 <li>Cordes {cordes}</li>
             </ul>
-            
+
             <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
             <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
             <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
             <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
+            <Link to="/abri">Aller à l'abri</Link>
         </div>
     );
 }
