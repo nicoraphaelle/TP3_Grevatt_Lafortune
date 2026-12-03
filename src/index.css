@@ -24,7 +24,7 @@ main {
   flex-direction: column;
   align-items: center;
   margin-bottom: 20px;
-  margin-top:22px;
+  margin-top:32px;
   border: 1px solid #ccc;
 }
 
@@ -49,6 +49,7 @@ main {
   display: flex;
   width: 100%;
   justify-content: space-evenly;
+  margin-bottom: 10px;
 }
 
 .canvasPlaceholder{
