@@ -1,11 +1,11 @@
 //page "Abri" pour la deuxième environnement du site (NICO)
 import Sleep from './components/Sleep.jsx'
-
-export default function Abri() {
+//pendant que le joueur dort, les ressources de l'île sont regénérées (NICO)
+export default function Abri({ setRecoltesJour }) {
   return (
     <main>
       <h1>Votre Abri</h1>
-      <Sleep />
+      <Sleep setRecoltesJour={setRecoltesJour} />
     </main>
   )
 }
