@@ -1,0 +1,11 @@
+.abri {
+  text-align: center;
+  padding: 20px;
+}
+
+.abri canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
