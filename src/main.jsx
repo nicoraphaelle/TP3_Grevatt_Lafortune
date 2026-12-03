@@ -4,7 +4,9 @@ import './index.css'
 
 import { BrowserRouter, Route, Routes } from 'react-router'
 import App from './App.jsx'
-import Abri from './Abri.jsx' //import pour avoir la page "Abri" (nico)
+import Abri from './Abri.jsx' //import pour avoir la page "Abri" (NICO)
+
+//AppRoutes: routeur pour gérer les routes de l'application et partager les données (NICO)
 
 function AppRoutes() {
   // Ces compteurs sont partagés entre le jeu et l'abri.

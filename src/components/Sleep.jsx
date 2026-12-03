@@ -2,10 +2,15 @@
 //Ajouter un animation GSAP pour la transition de l'état de sommeil à l'état de réveil (NICO)
 //Creer des bels visuels pour l'état de sommeil (NICO)
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+//https://react.dev/reference/react/useRef documentation pour useRef (NICO)
 
 export default function Sleep({ setRecoltesJour }) {
     const [sleep, setSleep] = useState(false); //Définir l'état initial de "sleep" à false (NICO)
+    const canvasRef = useRef(null);
+    function draw(){
+        const canvas = canvasRef.current;
+    }
 
     function toggleSleep() {
         if (!sleep) {
@@ -22,8 +27,7 @@ export default function Sleep({ setRecoltesJour }) {
             <button onClick={toggleSleep}>{sleep ? 'Se réveiller' : 'Dormir'}</button> 
             {sleep && (
                 <div role="status">
-                    <p aria-hidden="true">🌙</p>
-                    <p>Tu dors</p>
+                    <canvas aria-label="Animation de sommeil" width="300" height="300"></canvas>
                 </div>
             )}
         </div>
