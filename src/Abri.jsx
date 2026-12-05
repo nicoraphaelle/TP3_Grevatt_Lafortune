@@ -1,5 +1,5 @@
 import { Link } from "react-router"; //(MAXIME)
-import { useEffect, useRef } from "react"; 
+import { useEffect, useRef, useState } from "react"; 
 import p5 from "p5"; //(DANY)
 import "./Abri.css"; //(DANY)
 
@@ -9,6 +9,7 @@ import Sleep from './components/Sleep.jsx'
 //p5js est le travail de DANY
 export default function Abri({ setRecoltesJour }) {
    const canvas = useRef(null);
+   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
 
   useEffect(() => {
     const sketch = (p) => {
@@ -46,10 +47,13 @@ export default function Abri({ setRecoltesJour }) {
 
   return (
     <main>
-      <h1>Votre Abri</h1>
-      <div ref={canvas} />
+      <h1 className={sleep ? "sleeping" : ""}>Votre Abri</h1>
+      <div
+        ref={canvas}
+        className={`abri-canvas ${sleep ? "sleeping" : ""}`}
+      />
       <div className="controls">
-        <Sleep setRecoltesJour={setRecoltesJour} />
+        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} />
         <Link to="/">Retour à l'île</Link>
       </div>
     </main>

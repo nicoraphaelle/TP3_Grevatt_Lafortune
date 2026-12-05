@@ -7,12 +7,12 @@ import { SplitText } from 'gsap/SplitText'; //outil que je veux utiliser pour l'
 
 gsap.registerPlugin(SplitText);
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef} from 'react';
 //https://react.dev/reference/react/useRef documentation pour useRef (NICO)
 
-export default function Sleep({ setRecoltesJour }) {
-    const [sleep, setSleep] = useState(false); //Définir l'état initial de "sleep" à false (NICO)
+export default function Sleep({ sleep, setSleep, setRecoltesJour }) {
     const sleepTitleRef = useRef(null); //Créer une référence pour le titre de sommeil (NICO)
+                                       //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
 
     function toggleSleep() {
         if (!sleep) {
