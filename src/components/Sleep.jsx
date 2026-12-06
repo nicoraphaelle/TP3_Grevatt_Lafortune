@@ -42,14 +42,6 @@ export default function Sleep({ sleep, setSleep, setRecoltesJour }) {
     }, [sleep]);
 
     return (
-        <div>
-            <button onClick={toggleSleep}>{sleep ? 'Se réveiller' : 'Dormir'}</button> 
-            {sleep && (
-                <div role="status">
-                    <p aria-hidden="true">🌙</p>
-                    <p ref={sleepTitleRef}>Tu dors</p>
-                </div>
-            )}
-        </div>
+    <button onClick={toggleSleep}>{sleep ? 'Se réveiller' : 'Dormir'}</button> 
     );
 }
