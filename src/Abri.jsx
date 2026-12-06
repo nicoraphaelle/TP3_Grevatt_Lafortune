@@ -1,4 +1,7 @@
 //page "Abri" pour la deuxième environnement du site (NICO)
+//1: Creer des bels visuels pour l'état de sommeil (p5js) (NICO)
+//2: Ajouter un animation GSAP pour la transition de l'état de sommeil à l'état de réveil (NICO)
+//3: CSS pour les boutons / liens
 
 import { Link } from "react-router"; //(MAXIME)
 import { useEffect, useRef, useState } from "react"; 
@@ -21,8 +24,11 @@ export default function Abri({ setRecoltesJour }) {
   const pageRef = useRef(null);
   const titleRef = useRef(null); //pour le gsap scatter animation du titre (NICO)
 
-  const canvasCase = useRef(null);
+  const canvasCase = useRef(null); //pas utilise
   const canvas = useRef(null);
+
+  const nightReady = useRef(false); //trigger pour les visuels de nuit, faux par defaut (NICO)
+  
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
   const sleepRef = useRef(sleep); //Créer une référence pour l'état de sommeil (NICO)
 
@@ -36,6 +42,7 @@ export default function Abri({ setRecoltesJour }) {
   //gsap scatter animation du titre, transition à l'état de sommeil (NICO)
   useEffect(() => {
     if (!sleep || !titleRef.current) return;
+
     const timelineTitle = gsap.timeline();
     const split = new SplitText(titleRef.current, { type: "chars" });
     timelineTitle
@@ -60,13 +67,16 @@ export default function Abri({ setRecoltesJour }) {
       duration: 3,
       text: "Vos rêves",
       ease: "back.out"
+    })
+
+    //could be earlier / smoother (NICO)
+    .call(() => {
+      nightReady.current=true;
     });
-    
     return () => {
       timelineTitle.revert();
       split.revert();
-
-      
+      nightReady.current = false;
   };
   // termination du "cleanup"/reset
   },[sleep]);
@@ -100,6 +110,13 @@ export default function Abri({ setRecoltesJour }) {
         // Porte
         p.fill("#563B26");
         p.rect(290, 180, 60, 70);
+
+        //visuels de la nuit
+        //test objet
+        if (nightReady.current){
+          p.fill("#000000")
+          p.rect(290, 180, 60, 70);
+        }
       };
     };
 
@@ -138,3 +155,4 @@ export default function Abri({ setRecoltesJour }) {
 // https://gsap.com/docs/v3/Eases/CustomEase/#description eases (NICO)
 // https://gsap.com/resources/position-parameter/ positions timeline (NICO)
 // https://gsap.com/docs/v3/GSAP/CorePlugins/CSS css clear props (NICO)
+// https://gsap.com/docs/v3/GSAP/Timeline/call()/ call (NICO)

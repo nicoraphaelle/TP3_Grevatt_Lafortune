@@ -32,17 +32,6 @@ main {
   margin-top: 20px;
 }
 
-/* etats de sommeil (NICO)*/
-/* placeholders */
-
-.abri-canvas canvas {
-  transition: filter 0.5s ease;
-}
-
-.abri-canvas.sleeping canvas {
-  filter: brightness(0.45) saturate(0.7);
-}
-
 .topText{
   display: flex;
   flex-direction: column;
