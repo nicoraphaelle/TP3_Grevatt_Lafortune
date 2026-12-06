@@ -23,24 +23,7 @@ export default function Sleep({ sleep, setSleep, setRecoltesJour }) {
         }
         setSleep(active => !active);
     }
-
-    useEffect(() => {
-        if (!sleep || !sleepTitleRef.current) return;
-        const split = new SplitText(sleepTitleRef.current, { type: "chars" });
-        const tween = gsap.from(split.chars, {
-            autoAlpha: 0,
-            y: -120,
-            duration: 1,
-            ease: 'power4.out',
-            stagger: 0.05,
-        });
-
-        return () => {
-        tween.revert();
-        split.revert();
-        };
-    }, [sleep]);
-
+    
     return (
     <button onClick={toggleSleep}>{sleep ? 'Se réveiller' : 'Dormir'}</button> 
     );
