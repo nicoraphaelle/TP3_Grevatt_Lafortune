@@ -1,0 +1,83 @@
+
+import { useEffect, useRef } from "react";
+import p5 from "p5";
+import "./Carte.css";
+
+function Carte({ changerLieu }) {
+  const canvas = useRef(null);
+
+  useEffect(() => {
+    const sketch = (p) => {
+      p.setup = () => {
+        p.createCanvas(640, 360);
+        p.noStroke();
+      };
+
+      p.draw = () => {
+        // Ocean
+        p.background("#65B1C4");
+
+        // Sable
+        p.fill("#E8D2A0");
+        p.ellipse(320, 180, 520, 300);
+
+        // Herbe
+        p.fill("#83AE65");
+        p.ellipse(320, 160, 440, 220);
+
+        // Arbres
+        for (let x = 220; x <= 400; x += 60) {
+          p.fill("#94623F");
+          p.rect(x, 65, 10, 35);
+
+          p.fill("#3D5941");
+          p.circle(x + 5, 55, 45);
+        }
+
+        // Bois sur la plage
+        p.fill("#94623F");
+        p.rect(110, 210, 55, 15);
+
+        // Abri
+        p.fill("#94623F");
+        p.rect(440, 170, 80, 60);
+
+        // Toit
+        p.fill("#3D5941");
+        p.triangle(425, 170, 480, 125, 535, 170);
+
+        // Porte
+        p.fill("#563B26");
+        p.rect(468, 195, 24, 35);
+      };
+    };
+
+    const dessin = new p5(sketch, canvas.current);
+
+    return () => dessin.remove();
+  }, []);
+
+  return (
+    <div className="carte">
+      <h1>Une nouvelle vie sur l'île</h1>
+
+      <div ref={canvas}></div>
+
+      <div className="navigation">
+        <button onClick={() => changerLieu("plage")}>
+          La plage
+        </button>
+
+        <button onClick={() => changerLieu("interieur")}>
+          L'intérieur
+        </button>
+
+        <button onClick={() => changerLieu("abri")}>
+          L'abri
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default Carte;

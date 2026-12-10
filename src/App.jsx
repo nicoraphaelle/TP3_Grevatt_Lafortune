@@ -1,8 +1,35 @@
+
+import { useState } from "react";
+import Carte from "./Carte";
 import Abri from "./Abri";
 
 function App() {
+  const [lieu, setLieu] = useState("carte");
+
   return (
-    <Abri />
+    <div>
+      {lieu === "carte" && (
+        <Carte changerLieu={setLieu} />
+      )}
+
+      {lieu === "plage" && (
+        <h1>La plage</h1>
+      )}
+
+      {lieu === "interieur" && (
+        <h1>L'intérieur de l'île</h1>
+      )}
+
+      {lieu === "abri" && (
+        <Abri />
+      )}
+
+      {lieu !== "carte" && (
+        <button onClick={() => setLieu("carte")}>
+          Retour à la carte
+        </button>
+      )}
+    </div>
   );
 }
 
