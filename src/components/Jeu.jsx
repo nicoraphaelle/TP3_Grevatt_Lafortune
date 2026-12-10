@@ -103,13 +103,23 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                  </div>
                  <NavigationIle setRecoltesJour={setRecoltesJour} />
             </div>
-            <div className="actionBar">
-                    <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
-                    <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
-                    <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
-                    <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
-                    <Link className="buttonLook" to="/abri">Aller à l'abri</Link>
-            </div>
+             <div className="actionBar">
+                        {constructionsDecouvertes && <button onClick={construireAbri} disabled={abriRenforce || bois < 4 ||
+                            cordes < 1}>Renforcer l’abri — 4 bois + 1 corde</button>}
+                        {constructionsDecouvertes && <button onClick={construireCuisine} disabled={coinCuisine || pierres < 2 || bois < 2 ||
+                            cordes < 1}>Construire le coin cuisine — 2 pierres + 2 bois + 1 corde</button>}
+                        <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
+                        <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
+                        <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
+                        <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
+
+                    </div>
+                    {abriRenforce && <p ref={abriMessageRef}>Abri renforcé construit !</p>}
+                    {coinCuisine && <p>Coin cuisine installé !</p>}
+                    {abriRenforce && coinCuisine && <section>
+                        <h2>Votre nouvelle vie commence !</h2>
+                        <p>Votre abri est renforcé et votre coin cuisine est prêt. Vous avez aménagé votre campement !</p>
+                    </section>}
          </div>
     </main>
     );
