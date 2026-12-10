@@ -1,9 +1,14 @@
 
 import { useEffect, useRef } from "react";
 import p5 from "p5";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import "./Abri.css";
 
+gsap.registerPlugin(useGSAP);
+
 function Abri() {
+  const container = useRef();
   const canvas = useRef(null);
 
   useEffect(() => {
@@ -40,8 +45,18 @@ function Abri() {
     return () => dessin.remove();
   }, []);
 
+  // Animation GSAP de l'abri
+  useGSAP(() => {
+    gsap.from(canvas.current, {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      ease: "power2.inOut"
+    });
+  }, [container]);
+
   return (
-    <div className="abri">
+    <div className="abri" ref={container}>
       <h1>L'abri</h1>
       <div ref={canvas}></div>
     </div>
