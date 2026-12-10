@@ -57,27 +57,39 @@ function Carte({ changerLieu }) {
     return () => dessin.remove();
   }, []);
 
-  return (
-    <div className="carte">
-      <h1>Une nouvelle vie sur l'île</h1>
+  
+return (
+  <div className="carte">
+    <h1>Une nouvelle vie sur l'île</h1>
+
+    <div className="carte-zone">
 
       <div ref={canvas}></div>
 
-      <div className="navigation">
-        <button onClick={() => changerLieu("plage")}>
-          La plage
-        </button>
+      <button
+        className="bouton-plage"
+        onClick={() => changerLieu("plage")}
+      >
+        La plage
+      </button>
 
-        <button onClick={() => changerLieu("interieur")}>
-          L'intérieur
-        </button>
+      <button
+        className="bouton-interieur"
+        onClick={() => changerLieu("interieur")}
+      >
+        L'intérieur
+      </button>
 
-        <button onClick={() => changerLieu("abri")}>
-          L'abri
-        </button>
-      </div>
+      <button
+        className="bouton-abri"
+        onClick={() => changerLieu("abri")}
+      >
+        L'abri
+      </button>
+
     </div>
-  );
+  </div>
+);
 }
 
 export default Carte;
