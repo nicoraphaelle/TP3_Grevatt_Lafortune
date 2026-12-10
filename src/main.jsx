@@ -22,6 +22,8 @@ function AppRoutes() {
   const [cordes, setCordes] = useState(0);
   const [cordeDecouverte, setCordeDecouverte] = useState(false);
   const [constructionsDecouvertes, setConstructionsDecouvertes] = useState(false);
+  const [abriRenforce, setAbriRenforce] = useState(false);
+  const [coinCuisine, setCoinCuisine] = useState(false);
 
   return (
     <Routes>
@@ -30,7 +32,8 @@ function AppRoutes() {
         element={<App recoltesJour={recoltesJour} setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois}
           fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes} setCordes={setCordes}
           cordeDecouverte={cordeDecouverte} setCordeDecouverte={setCordeDecouverte} constructionsDecouvertes={constructionsDecouvertes}
-          setConstructionsDecouvertes={setConstructionsDecouvertes}
+          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce} 
+          coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine}
       />}
       />
       <Route
