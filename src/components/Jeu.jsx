@@ -2,7 +2,8 @@ import { Link } from "react-router";
 
 //@MAXIME: fonction recoltesJour remplaces les fonctions boisRecoltesJour, fibresRecoltesJour et pierresRecoltesJour (NICO)
 //@MAXIME: neccessaire pour donne accès à l'état de recoltesJour et le modi dans le composant Sleep (NICO)
-export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes, setCordes}) {
+export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes,
+    setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes }) {
 
 
     //ces trois fonctions permettent de récolter les ressources de l'île, mais seulement jusqu'à un certain nombre par jour (NICO)
@@ -16,6 +17,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
         if (recoltesJour.fibres >= 4) { return; }
         setFibres(quantitePrecedente => quantitePrecedente + 1);
         setRecoltesJour(quantitePrecedente => ({ ...quantitePrecedente, fibres: quantitePrecedente.fibres + 1 }));
+        setCordeDecouverte(true);
     }
 
     function recolterPierres() {
@@ -25,9 +27,10 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
     }
 
     function fabriquerCorde() {
-        if (fibres < 2) {return; }
+        if (fibres < 2) { return; }
         setFibres(quantitePrecedente => quantitePrecedente - 2);
         setCordes(quantitePrecedente => quantitePrecedente + 1);
+        setConstructionsDecouvertes(true);
     }
     return (
         <main>
@@ -35,15 +38,16 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
             <div className="gameHUD">
                 <div className="inventaire">
                     <h2>Inventaire</h2>
+                    {cordeDecouverte && <p>Recette découverte : corde — 2 fibres.</p>}
                     <ul className="ressources">
-                        <li>Bois {bois}</li> 
+                        <li>Bois {bois}</li>
                         <li>Fibres {fibres}</li>
                         <li>Pierres {pierres}</li>
                         <li>Cordes {cordes}</li>
                     </ul>
                 </div>
                 <div className="container">
-                    
+
                     <div className="actionBar">
                         <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
                         <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
@@ -52,10 +56,10 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                         <Link to="/abri">Aller à l'abri</Link>
                     </div>
 
-                    <div className= "canvasPlaceholder">
+                    <div className="canvasPlaceholder">
                     </div>
                 </div>
-                
+
             </div>
         </main>
     );
