@@ -10,8 +10,13 @@ function NavigationIle({setRecoltesJour}) {
       {lieu === "carte" && (
         <Carte changerLieu={setLieu} />
       )}
-
-      {lieu === "plage" && (
+      </div>
+  );
+}
+export default NavigationIle;
+      
+//COMMENTED OUT (conflit de syst. navigation) (NICO)
+      /*{lieu === "plage" && (
         <h1>La plage</h1>
       )}
 
@@ -27,9 +32,6 @@ function NavigationIle({setRecoltesJour}) {
         <button onClick={() => setLieu("carte")}>
           Retour à la carte
         </button>
-      )}
-    </div>
-  );
-}
-
-export default NavigationIle;
+      )}*/
+      
+    

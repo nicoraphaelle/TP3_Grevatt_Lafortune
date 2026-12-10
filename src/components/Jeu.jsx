@@ -34,27 +34,36 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
         <main>
             <h1>Une nouvelle vie sur l'île</h1>
             <div className="gameHUD">
-                <div className="inventaire">
-                    <h2>Inventaire</h2>
-                    <ul className="ressources">
-                        <li>Bois {bois}</li> 
-                        <li>Fibres {fibres}</li>
-                        <li>Pierres {pierres}</li>
-                        <li>Cordes {cordes}</li>
-                    </ul>
-                </div>
                 <div className="container">
-                    
-                    <div className="actionBar">
-                        <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
-                        <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
-                        <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
-                        <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
-                        <Link to="/abri">Aller à l'abri</Link>
+                    <div className="inventaire">
+                    <div className="ressources">
+                        <div className="resource-tile">
+                            <span>Bois</span>
+                            <span>{bois}</span>
+                        </div>
+                        <div className="resource-tile">
+                            <span>Fibres</span>
+                            <span>{fibres}</span>
+                        </div>
+                        <div className="resource-tile">
+                            <span>Pierres</span>
+                            <span>{pierres}</span>
+                        </div>
+                        <div className="resource-tile">
+                            <span>Cordes</span>
+                            <span>{cordes}</span>
+                        </div>
+                    </div>
                     </div>
                     <NavigationIle setRecoltesJour={setRecoltesJour} />
                 </div>
-                
+                <div className="actionBar">
+                    <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
+                    <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
+                    <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
+                    <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
+                    <Link className="buttonLook" to="/abri">Aller à l'abri</Link>
+                </div>
             </div>
         </main>
     );

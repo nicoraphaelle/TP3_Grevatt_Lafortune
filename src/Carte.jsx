@@ -142,13 +142,26 @@ p.draw = () => {
 
   return (
     <div className="carte" ref={container}>
-      <h1>Une nouvelle vie sur l'île</h1>
+      
 
       <div className="carte-zone">
 
         <div ref={canvas}></div>
 
-        <button
+        
+
+      </div>
+    </div>
+  );
+}
+
+export default Carte;
+
+//COMMENTED OUT (conflit de syst. navigation) (NICO)
+
+//<h1>Une nouvelle vie sur l'île</h1>
+
+      /*<button
           className="bouton-plage"
           onClick={() => changerLieu("plage")}
         >
@@ -168,10 +181,4 @@ p.draw = () => {
         >
           L'abri
         </button>
-
-      </div>
-    </div>
-  );
-}
-
-export default Carte;
+      */

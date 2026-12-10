@@ -82,20 +82,16 @@ export default function Abri({ setRecoltesJour }) {
 
   return (
     <main ref={pageRef} >
-
-      <div className="topText">
         <h1 ref={titleRef}>
           Votre Abri
         </h1>
-      </div>
-    
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
         <DecorAbri nightMix={nightMix} />
       </div>
 
       <div className="controls">
         <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
-        {!sleep && <Link  to="/"> Retour à l'île </Link>}
+        {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}
       </div>
 
     </main>
