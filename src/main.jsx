@@ -32,13 +32,18 @@ function AppRoutes() {
         element={<App recoltesJour={recoltesJour} setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois}
           fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes} setCordes={setCordes}
           cordeDecouverte={cordeDecouverte} setCordeDecouverte={setCordeDecouverte} constructionsDecouvertes={constructionsDecouvertes}
-          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce} 
+          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
           coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine}
-      />}
+        />}
       />
       <Route
         path="/abri"
-        element={<Abri setRecoltesJour={setRecoltesJour} />}
+        element={<Abri setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois}
+          fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres}
+          cordes={cordes} setCordes={setCordes} cordeDecouverte={cordeDecouverte}
+          constructionsDecouvertes={constructionsDecouvertes}
+          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
+          coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
       />
     </Routes>
   )

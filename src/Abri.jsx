@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import DecorAbri from "./DecorAbri.jsx";
+import Atelier from "./components/Atelier.jsx";
 
 //page "Abri" pour la deuxième environnement du site (NICO)
 //1: Creer des bels visuels pour l'état de sommeil (p5js) (NICO)
@@ -20,7 +21,10 @@ import Sleep from './components/Sleep.jsx' //(NICO)
 //pendant que le joueur dort, les ressources de l'île sont regénérées (NICO)
 
 
-export default function Abri({ setRecoltesJour }) {
+export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres,
+  pierres, setPierres, cordes, setCordes, cordeDecouverte, constructionsDecouvertes,
+  setConstructionsDecouvertes, abriRenforce, setAbriRenforce, coinCuisine,
+  setCoinCuisine }) {
 
   //refs pour gsap / transitions css du sommeil (NICO)
   const pageRef = useRef(null);
@@ -95,7 +99,15 @@ export default function Abri({ setRecoltesJour }) {
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
         <DecorAbri />
       </div>
-
+      {!sleep && <Atelier bois={bois} setBois={setBois}
+        fibres={fibres} setFibres={setFibres}
+        pierres={pierres} setPierres={setPierres}
+        cordes={cordes} setCordes={setCordes}
+        cordeDecouverte={cordeDecouverte}
+        constructionsDecouvertes={constructionsDecouvertes}
+        setConstructionsDecouvertes={setConstructionsDecouvertes}
+        abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
+        coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
       <div className="controls">
         <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} />
         {!sleep && <Link to="/"> Retour à l'île </Link>}
