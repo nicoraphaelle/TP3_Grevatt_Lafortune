@@ -78,8 +78,13 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
 
     return (
         <main>
-            <h1>Une nouvelle vie sur l'île</h1>
+            <div className="turn">
+                    <h2> Veuillez mettre votre appareil en mode paysage pour voir l'île! </h2>
+            </div>
             <div className="gameHUD">
+                <div className="title">
+                    <h1>Une nouvelle vie sur l'île</h1>
+                </div>
                 <div className="container">
                     <div className="inventaire">
                     <div className="ressources">

@@ -21,10 +21,11 @@ body{
 /* par NICO */
 main {
   text-align: center;
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  justify-content: center;
+  max-height: 100vh;
+  max-width: 100vw;
 }
 
 .controls {
@@ -50,4 +51,39 @@ h1{
   gap:0;
   padding:0;
   color: #080322;
+}
+
+@media (orientation: portrait){
+  .turn{
+    display: block;
+    background-color: rgb(214, 58, 58);
+    color:antiquewhite;
+  }
+  .inventaire{
+    display:none;
+  }
+  .actionBar{
+    display:none;
+  }
+  .gameHUD{
+    display: none;
+  }
+}
+@media (900px<width<1000px) and (orientation: landscape){
+  .case{
+    scale:75%;
+    margin-top: 0;
+  }
+}
+@media (800px<width<900px) and (orientation: landscape){
+  .case{
+    scale:70%;
+    margin-top: 0;
+  }
+}
+@media (600px<width<800px) and (orientation: landscape){
+  .case{
+    scale:65%;
+    margin-top: 0;
+  }
 }

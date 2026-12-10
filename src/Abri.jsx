@@ -82,6 +82,10 @@ export default function Abri({ setRecoltesJour }) {
 
   return (
     <main ref={pageRef} >
+      <div className="turn">
+                    <h2> Veuillez mettre votre appareil en mode paysage pour explorer l'île! </h2>
+      </div>
+      <div className="case">
         <h1 ref={titleRef}>
           Votre Abri
         </h1>
@@ -93,7 +97,7 @@ export default function Abri({ setRecoltesJour }) {
         <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
         {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}
       </div>
-
+    </div>
     </main>
   )
 }
