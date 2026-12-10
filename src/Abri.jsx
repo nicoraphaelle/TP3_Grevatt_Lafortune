@@ -2,6 +2,7 @@
 //1: Creer des bels visuels pour l'état de sommeil (p5js) (NICO)
 //2: Ajouter un animation GSAP pour la transition de l'état de sommeil à l'état de réveil (NICO)
 //3: CSS pour les boutons / liens
+//4: *bonus* dreaming texte qui change 
 
 import { Link } from "react-router"; //(MAXIME)
 import { useEffect, useRef, useState } from "react"; 
