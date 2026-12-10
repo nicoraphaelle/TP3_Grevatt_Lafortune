@@ -1,9 +1,14 @@
 
 import { useEffect, useRef } from "react";
 import p5 from "p5";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import "./Carte.css";
 
+gsap.registerPlugin(useGSAP);
+
 function Carte({ changerLieu }) {
+  const container = useRef();
   const canvas = useRef(null);
 
   useEffect(() => {
@@ -57,39 +62,46 @@ function Carte({ changerLieu }) {
     return () => dessin.remove();
   }, []);
 
-  
-return (
-  <div className="carte">
-    <h1>Une nouvelle vie sur l'île</h1>
+  // Animation GSAP de la carte
+  useGSAP(() => {
+    gsap.from(canvas.current, {
+      opacity: 0,
+      duration: 1
+    });
+  }, [container]);
 
-    <div className="carte-zone">
+  return (
+    <div className="carte" ref={container}>
+      <h1>Une nouvelle vie sur l'île</h1>
 
-      <div ref={canvas}></div>
+      <div className="carte-zone">
 
-      <button
-        className="bouton-plage"
-        onClick={() => changerLieu("plage")}
-      >
-        La plage
-      </button>
+        <div ref={canvas}></div>
 
-      <button
-        className="bouton-interieur"
-        onClick={() => changerLieu("interieur")}
-      >
-        L'intérieur
-      </button>
+        <button
+          className="bouton-plage"
+          onClick={() => changerLieu("plage")}
+        >
+          La plage
+        </button>
 
-      <button
-        className="bouton-abri"
-        onClick={() => changerLieu("abri")}
-      >
-        L'abri
-      </button>
+        <button
+          className="bouton-interieur"
+          onClick={() => changerLieu("interieur")}
+        >
+          L'intérieur
+        </button>
 
+        <button
+          className="bouton-abri"
+          onClick={() => changerLieu("abri")}
+        >
+          L'abri
+        </button>
+
+      </div>
     </div>
-  </div>
-);
+  );
 }
 
 export default Carte;
