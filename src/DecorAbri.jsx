@@ -21,7 +21,6 @@ function DecorAbri({nightMix}) {
       p.draw = () => {
 
         //mix par NICO >>>
-        //add ombre
         const mix = (dayColor, nightColor) =>
           p.lerpColor(p.color(dayColor), p.color(nightColor), nightMix.current.value);
         const colors = {
