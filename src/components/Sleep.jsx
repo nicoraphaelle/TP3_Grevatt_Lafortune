@@ -1,14 +1,4 @@
-//A FAIRE: 
-
-import { gsap } from 'gsap'; //import pour utiliser GSAP (NICO)
-import { SplitText } from 'gsap/SplitText'; //outil que je veux utiliser pour l'animation du texte (NICO)
-
-gsap.registerPlugin(SplitText);
-
-import { useEffect, useRef} from 'react';
-//https://react.dev/reference/react/useRef documentation pour useRef (NICO)
-
-export default function Sleep({ sleep, setSleep, setRecoltesJour, buttonRef }) {
+export default function Sleep({ sleep, setSleep, setRecoltesJour }) {
     function toggleSleep() {
         if (!sleep) {
             // sleep est un toggle/boolean

@@ -1,5 +1,7 @@
 import { Link } from "react-router";
+// Sépare le décor de Dany du code du sommeil de Nico pour les faire fonctionner ensemble (MAXIME)
 import DecorAbri from "./DecorAbri.jsx";
+import Atelier from "./components/Atelier.jsx";
 
 //page "Abri" pour la deuxième environnement du site (NICO)
 
@@ -20,7 +22,10 @@ import Sleep from './components/Sleep.jsx' //(NICO)
 //pendant que le joueur dort, les ressources de l'île sont regénérées (NICO)
 
 
-export default function Abri({ setRecoltesJour }) {
+export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres,
+  pierres, setPierres, cordes, setCordes, constructionsDecouvertes,
+  setConstructionsDecouvertes, abriRenforce, setAbriRenforce, coinCuisine,
+  setCoinCuisine }) {
 
   //refs pour gsap / transitions css du sommeil (NICO)
   const pageRef = useRef(null);
@@ -92,7 +97,15 @@ export default function Abri({ setRecoltesJour }) {
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
         <DecorAbri nightMix={nightMix} />
       </div>
-
+      {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
+      {!sleep && <Atelier bois={bois} setBois={setBois}
+        fibres={fibres} setFibres={setFibres}
+        pierres={pierres} setPierres={setPierres}
+        cordes={cordes} setCordes={setCordes}
+        constructionsDecouvertes={constructionsDecouvertes}
+        setConstructionsDecouvertes={setConstructionsDecouvertes}
+        abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
+        coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
       <div className="controls">
         <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
         {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}

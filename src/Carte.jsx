@@ -142,7 +142,10 @@ function Carte({ changerLieu }) {
 
   return (
     <div className="carte" ref={container}>
+<<<<<<< HEAD
       
+=======
+>>>>>>> maximelaf
 
       <div className="carte-zone">
 
