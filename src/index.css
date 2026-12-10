@@ -1,0 +1,59 @@
+/* par NICO */
+
+main {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gameHUD{
+    width:80%;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: start;
+    border: 1px solid #ccc;
+    gap:20px;
+    margin-top:20px;
+}
+
+.inventaire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top:32px;
+  border: 1px solid #ccc;
+}
+
+.ressources {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  width:640px;
+  height:480px;
+}
+
+.actionBar {
+  display: flex;
+  width: 100%;
+  justify-content: space-evenly;
+  margin-bottom: 10px;
+}
+
+.canvasPlaceholder{
+    width:640px;
+    height:480px;
+    background-color: #f0f0f0;
+}
