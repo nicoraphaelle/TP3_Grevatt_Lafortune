@@ -11,39 +11,6 @@ function App({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, 
       setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes} setCordes={setCordes} cordeDecouverte={cordeDecouverte}
       setCordeDecouverte={setCordeDecouverte} constructionsDecouvertes={constructionsDecouvertes} setConstructionsDecouvertes={setConstructionsDecouvertes} />
   )
+  }
 
-import { useState } from "react";
-import Carte from "./Carte";
-import Abri from "./Abri";
-
-function App() {
-  const [lieu, setLieu] = useState("carte");
-
-  return (
-    <div>
-      {lieu === "carte" && (
-        <Carte changerLieu={setLieu} />
-      )}
-
-      {lieu === "plage" && (
-        <h1>La plage</h1>
-      )}
-
-      {lieu === "interieur" && (
-        <h1>L'intérieur de l'île</h1>
-      )}
-
-      {lieu === "abri" && (
-        <Abri />
-      )}
-
-      {lieu !== "carte" && (
-        <button onClick={() => setLieu("carte")}>
-          Retour à la carte
-        </button>
-      )}
-    </div>
-  );
-}
-
-export default App;
+  export default App
