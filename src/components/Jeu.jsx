@@ -1,16 +1,18 @@
 import { Link } from "react-router";
+import { useRef } from "react";
+import gsap from "gsap";
 
-//@MAXIME: fonction recoltesJour remplaces les fonctions boisRecoltesJour, fibresRecoltesJour et pierresRecoltesJour (NICO)
-//@MAXIME: neccessaire pour donne accès à l'état de recoltesJour et le modi dans le composant Sleep (NICO)
 export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes,
-    setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes, abriRenforce, setAbriRenforce, coinCuisine, setCoinCuisine }) {
+    setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes, abriRenforce, setAbriRenforce,
+    coinCuisine, setCoinCuisine }) {
 
+    const boisRef = useRef(null);
 
-    //ces trois fonctions permettent de récolter les ressources de l'île, mais seulement jusqu'à un certain nombre par jour (NICO)
     function recolterBois() {
         if (recoltesJour.bois >= 4) { return; }
         setBois(quantitePrecedente => quantitePrecedente + 1);
         setRecoltesJour(quantitePrecedente => ({ ...quantitePrecedente, bois: quantitePrecedente.bois + 1 }));
+        gsap.fromTo(boisRef.current, {y: -8}, {y: 0, duration: 0.4, ease: "bounce.out"});
     }
 
     function recolterFibres() {
@@ -62,7 +64,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                     <h2>Inventaire</h2>
                     {cordeDecouverte && <p>Recette découverte : corde — 2 fibres.</p>}
                     <ul className="ressources">
-                        <li>Bois {bois}</li>
+                        <li ref={boisRef}>Bois {bois}</li>
                         <li>Fibres {fibres}</li>
                         <li>Pierres {pierres}</li>
                         <li>Cordes {cordes}</li>
