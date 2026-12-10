@@ -47,7 +47,7 @@ export default function Atelier({ bois, setBois, fibres, setFibres, pierres, set
     }, [abriRenforce]);
 
     return (
-        <section>
+        <section className="atelier">
             <h2>Atelier</h2>
             {constructionsDecouvertes && <button onClick={construireAbri} disabled={abriRenforce || bois < 4 ||
                 cordes < 1}>Renforcer l’abri — 4 bois + 1 corde</button>}

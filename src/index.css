@@ -57,3 +57,17 @@ main {
     height:480px;
     background-color: #f0f0f0;
 }
+
+/* Change la couleur et fait monter les boutons quand on passe la souris dessus (MAXIME) */
+.actionBar button,
+.atelier button {
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.actionBar button:hover:not(:disabled),
+.atelier button:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: #222222;
+  transform: translateY(-3px);
+  cursor: pointer;
+}
