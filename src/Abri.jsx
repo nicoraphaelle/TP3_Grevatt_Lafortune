@@ -1,108 +1,138 @@
+
 import { Link } from "react-router";
 import DecorAbri from "./DecorAbri.jsx";
-
-//page "Abri" pour la deuxième environnement du site (NICO)
-
-//3: CSS pour les boutons / liens
-//4: *bonus* dreaming texte qui change 
-
 import { useEffect, useRef, useState } from "react";
 
-import {gsap} from "gsap"; //(NICO)
+import { gsap } from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { TextPlugin } from "gsap/TextPlugin";
 
-import { SplitText } from 'gsap/SplitText'; //outil que je veux utiliser pour l'animation du texte (NICO)
-import { TextPlugin } from 'gsap/TextPlugin'; //outil que je veux utiliser pour transformation du contenu du texte (NICO)
 gsap.registerPlugin(SplitText);
 gsap.registerPlugin(TextPlugin);
 
-import "./Abri.css"; //(DANY)
-import Sleep from './components/Sleep.jsx' //(NICO)
-//pendant que le joueur dort, les ressources de l'île sont regénérées (NICO)
-
+import "./Abri.css";
+import Sleep from "./components/Sleep.jsx";
 
 export default function Abri({ setRecoltesJour }) {
 
-  //refs pour gsap / transitions css du sommeil (NICO)
+  // References pour les animations (NICO)
   const pageRef = useRef(null);
-  const titleRef = useRef(null); //pour le gsap scatter animation du titre (NICO)
+  const titleRef = useRef(null);
+  const nightMix = useRef({ value: 0 });
+  const sleepButton = useRef(null);
 
-  const nightMix = useRef({ value: 0 });     // refs pour la transition visuelle vers la nuit (NICO)
-  const sleepButton = useRef(null);          
-  
-  const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
+  // Etat du sommeil (NICO)
+  const [sleep, setSleep] = useState(false);
 
+  // Etat de la vue interieur/exterieur (DANY)
+  const [interieur, setInterieur] = useState(false);
 
-
-  //gsap scatter animation du titre, transition à l'état de sommeil (NICO)
+  // Animation du sommeil (NICO)
   useEffect(() => {
     if (!sleep || !titleRef.current) return;
 
     const timelineTitle = gsap.timeline();
-    const split = new SplitText(titleRef.current, { type: "chars" });
+    const split = new SplitText(titleRef.current, {
+      type: "chars"
+    });
+
     timelineTitle
-    .to(split.chars, {
-      x: () => gsap.utils.random(-300, 300),
-      y: () => gsap.utils.random(-300, 300),
-      rotation: () => gsap.utils.random(-360, 360),
-      opacity: 0,
-      stagger: 0.025,
-      duration: 3.5,
-      ease: "back.in"
-    })
-    .to(pageRef.current,{
-      backgroundColor: "#080322",
-      duration:3,
-      ease: "back.in"
-    }, "<+=1")
-    .to(nightMix.current, {
-      value: 1,
-      duration: 3,
-      ease: "power1.inOut"
-    }, "<")
-    .to(titleRef.current,{
-      opacity: 1,
-      color: "#84d3d3",
-      duration: 3,
-      text: "Vos rêves",
-      ease: "back.out"
-    })
-    .to(sleepButton.current, {
-      backgroundColor: "#84d3d3",
-      color: "#080322",
-      duration: 3,
-      ease: "power1.inOut"
-    }, "<")
+      .to(split.chars, {
+        x: () => gsap.utils.random(-300, 300),
+        y: () => gsap.utils.random(-300, 300),
+        rotation: () => gsap.utils.random(-360, 360),
+        opacity: 0,
+        stagger: 0.025,
+        duration: 3.5,
+        ease: "back.in"
+      })
+      .to(pageRef.current, {
+        backgroundColor: "#080322",
+        duration: 3,
+        ease: "back.in"
+      }, "<+=1")
+      .to(nightMix.current, {
+        value: 1,
+        duration: 3,
+        ease: "power1.inOut"
+      }, "<")
+      .to(titleRef.current, {
+        opacity: 1,
+        color: "#84d3d3",
+        duration: 3,
+        text: "Vos rêves",
+        ease: "back.out"
+      })
+      .to(sleepButton.current, {
+        backgroundColor: "#84d3d3",
+        color: "#080322",
+        duration: 3,
+        ease: "power1.inOut"
+      }, "<");
 
     return () => {
       timelineTitle.revert();
       split.revert();
-  };
-  // termination du "cleanup"/reset
-  },[sleep]);
+    };
+  }, [sleep]);
 
   return (
-    <main ref={pageRef} >
-        <h1 ref={titleRef}>
-          Votre Abri
-        </h1>
+    <main ref={pageRef}>
+
+      <h1 ref={titleRef}>
+        Votre Abri
+      </h1>
+
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
-        <DecorAbri nightMix={nightMix} />
+        <DecorAbri
+          nightMix={nightMix}
+          interieur={interieur}
+        />
       </div>
 
       <div className="controls">
-        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
-        {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}
-      </div>
 
+        <Sleep
+          sleep={sleep}
+          setSleep={setSleep}
+          setRecoltesJour={setRecoltesJour}
+          buttonRef={sleepButton}
+        />
+
+        {/* Navigation interieur/exterieur (DANY) */}
+        {!sleep && (
+          <button
+            className="buttonLook"
+            onClick={() => setInterieur(!interieur)}
+          >
+            {interieur
+              ? "Sortir de l'abri"
+              : "Entrer dans l'abri"}
+          </button>
+        )}
+
+        {!sleep && (
+          <Link className="buttonLook" to="/">
+            Retour à l'île
+          </Link>
+        )}
+
+      </div>
     </main>
-  )
+  );
 }
 
-//references + tutorials:
-// https://react.dev/learn/conditional-rendering#logical-and-operator (NICO)
-// https://gsap.com/docs/v3/Plugins/TextPlugin/ text plugin (NICO)
-// https://gsap.com/docs/v3/GSAP/gsap.utils/ ref pour random (NICO)
-// https://gsap.com/docs/v3/Eases/CustomEase/#description eases (NICO)
-// https://gsap.com/resources/position-parameter/ positions timeline (NICO)
-// https://gsap.com/docs/v3/GSAP/CorePlugins/CSS css clear props (NICO)
-// https://p5js.org/reference/p5/mix/ mix p5js (NICO)
+// References (NICO)
+// https://react.dev/learn/conditional-rendering
+// https://gsap.com/docs/v3/Plugins/TextPlugin/
+// https://gsap.com/docs/v3/GSAP/gsap.utils/
+// https://gsap.com/docs/v3/Eases/CustomEase/#description
+// https://gsap.com/resources/position-parameter/
+// https://gsap.com/docs/v3/GSAP/CorePlugins/CSS
+// https://p5js.org/reference/p5/mix/
+
+// References (DANY)
+// Cours - Semaine 12 : useState et onClick
+// https://react.dev/reference/react/useState
+// https://react.dev/learn/conditional-rendering
+// https://react.dev/learn/responding-to-events
