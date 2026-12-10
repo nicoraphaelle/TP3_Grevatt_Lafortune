@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+// Sépare le décor de Dany du code du sommeil de Nico pour les faire fonctionner ensemble (MAXIME)
 import DecorAbri from "./DecorAbri.jsx";
 import Atelier from "./components/Atelier.jsx";
 
@@ -29,9 +30,6 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
   //refs pour gsap / transitions css du sommeil (NICO)
   const pageRef = useRef(null);
   const titleRef = useRef(null); //pour le gsap scatter animation du titre (NICO)
-
-  const nightReady = useRef(false); //trigger pour les visuels de nuit, faux par defaut (NICO)
-
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
  
   //gsap scatter animation du titre, transition à l'état de sommeil (NICO)
@@ -62,23 +60,16 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
         duration: 3,
         text: "Vos rêves",
         ease: "back.out"
-      })
-
-      //could be earlier / smoother (NICO)
-      .call(() => {
-        nightReady.current = true;
       });
+
+    
     return () => {
       timelineTitle.revert();
       split.revert();
-      nightReady.current = false;
     };
     // termination du "cleanup"/reset
   }, [sleep]);
 
-
-
-  //
   return (
     <main ref={pageRef} >
 
