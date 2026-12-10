@@ -1,6 +1,7 @@
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
+import Carte from "../Carte";
 
 
 export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes,
@@ -9,6 +10,13 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
 
     const boisRef = useRef(null);
     const abriMessageRef = useRef(null);
+    const naviguer = useNavigate();
+
+    function changerLieu(destination) {
+        if (destination === "abri") {
+            naviguer("/abri");
+        }
+    }
 
     useEffect(() => {
         if (!abriRenforce) {
@@ -93,7 +101,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                         <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
                         <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
                         <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
-                        <Link to="/abri">Aller à l'abri</Link>
+
                     </div>
                     {abriRenforce && <p ref={abriMessageRef}>Abri renforcé construit !</p>}
                     {coinCuisine && <p>Coin cuisine installé !</p>}
@@ -101,7 +109,9 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                         <h2>Votre nouvelle vie commence !</h2>
                         <p>Votre abri est renforcé et votre coin cuisine est prêt. Vous avez aménagé votre campement !</p>
                     </section>}
+
                     <div className="canvasPlaceholder">
+                        <Carte changerLieu={changerLieu} />
                     </div>
                 </div>
 
