@@ -2,14 +2,14 @@ import { Link } from "react-router";
 import DecorAbri from "./DecorAbri.jsx";
 
 //page "Abri" pour la deuxième environnement du site (NICO)
-//1: Creer des bels visuels pour l'état de sommeil (p5js) (NICO)
-//2: Ajouter un animation GSAP pour la transition de l'état de sommeil à l'état de réveil (NICO)
+
 //3: CSS pour les boutons / liens
 //4: *bonus* dreaming texte qui change 
 
 import { useEffect, useRef, useState } from "react";
 
-import { gsap } from "gsap"; //(NICO)
+import {gsap} from "gsap"; //(NICO)
+
 import { SplitText } from 'gsap/SplitText'; //outil que je veux utiliser pour l'animation du texte (NICO)
 import { TextPlugin } from 'gsap/TextPlugin'; //outil que je veux utiliser pour transformation du contenu du texte (NICO)
 gsap.registerPlugin(SplitText);
@@ -26,15 +26,10 @@ export default function Abri({ setRecoltesJour }) {
   const pageRef = useRef(null);
   const titleRef = useRef(null); //pour le gsap scatter animation du titre (NICO)
 
-  const nightReady = useRef(false); //trigger pour les visuels de nuit, faux par defaut (NICO)
-
+  const nightMix = useRef({ value: 0 });     // refs pour la transition visuelle vers la nuit (NICO)
+  const sleepButton = useRef(null);          
+  
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
-  const sleepRef = useRef(sleep); //Créer une référence pour l'état de sommeil (NICO)
-
-  // Mettre à jour la référence de sommeil lorsque l'état change
-  useEffect(() => {
-    sleepRef.current = sleep;
-  }, [sleep]);
 
 
 
@@ -45,44 +40,46 @@ export default function Abri({ setRecoltesJour }) {
     const timelineTitle = gsap.timeline();
     const split = new SplitText(titleRef.current, { type: "chars" });
     timelineTitle
-      .to(split.chars, {
-        x: () => gsap.utils.random(-300, 300),
-        y: () => gsap.utils.random(-300, 300),
-        rotation: () => gsap.utils.random(-360, 360),
-        opacity: 0,
-        stagger: 0.025,
-        duration: 3.5,
-        ease: "back.in"
-      })
-      .to(pageRef.current, {
-        backgroundColor: "#000000",
-        duration: 3,
-        ease: "back.in"
-      }, "<+=1")
-      .to(titleRef.current, {
-        delay: .75,
-        opacity: 1,
-        color: "#3adada",
-        duration: 3,
-        text: "Vos rêves",
-        ease: "back.out"
-      })
+    .to(split.chars, {
+      x: () => gsap.utils.random(-300, 300),
+      y: () => gsap.utils.random(-300, 300),
+      rotation: () => gsap.utils.random(-360, 360),
+      opacity: 0,
+      stagger: 0.025,
+      duration: 3.5,
+      ease: "back.in"
+    })
+    .to(pageRef.current,{
+      backgroundColor: "#080322",
+      duration:3,
+      ease: "back.in"
+    }, "<+=1")
+    .to(nightMix.current, {
+      value: 1,
+      duration: 3,
+      ease: "power1.inOut"
+    }, "<")
+    .to(titleRef.current,{
+      opacity: 1,
+      color: "#84d3d3",
+      duration: 3,
+      text: "Vos rêves",
+      ease: "back.out"
+    })
+    .to(sleepButton.current, {
+      backgroundColor: "#84d3d3",
+      color: "#080322",
+      duration: 3,
+      ease: "power1.inOut"
+    }, "<")
 
-      //could be earlier / smoother (NICO)
-      .call(() => {
-        nightReady.current = true;
-      });
     return () => {
       timelineTitle.revert();
       split.revert();
-      nightReady.current = false;
-    };
-    // termination du "cleanup"/reset
-  }, [sleep]);
+  };
+  // termination du "cleanup"/reset
+  },[sleep]);
 
-
-
-  //
   return (
     <main ref={pageRef} >
 
@@ -91,14 +88,14 @@ export default function Abri({ setRecoltesJour }) {
           Votre Abri
         </h1>
       </div>
-
+    
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
-        <DecorAbri />
+        <DecorAbri nightMix={nightMix} />
       </div>
 
       <div className="controls">
-        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} />
-        {!sleep && <Link to="/"> Retour à l'île </Link>}
+        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
+        {!sleep && <Link  to="/"> Retour à l'île </Link>}
       </div>
 
     </main>
@@ -112,4 +109,4 @@ export default function Abri({ setRecoltesJour }) {
 // https://gsap.com/docs/v3/Eases/CustomEase/#description eases (NICO)
 // https://gsap.com/resources/position-parameter/ positions timeline (NICO)
 // https://gsap.com/docs/v3/GSAP/CorePlugins/CSS css clear props (NICO)
-// https://gsap.com/docs/v3/GSAP/Timeline/call()/ call (NICO)
+// https://p5js.org/reference/p5/mix/ mix p5js (NICO)
