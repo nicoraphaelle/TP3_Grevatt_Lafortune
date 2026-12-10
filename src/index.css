@@ -59,8 +59,8 @@ main {
   display: flex;
   flex-direction: row;
   width: 100%;
-  justify-content:space-between;
-  gap:1px;
+  gap:23px;
+  margin-right:10px;
 }
 
 
