@@ -1,6 +1,5 @@
 //page "Abri" pour la deuxième environnement du site (NICO)
-//1: Creer des bels visuels pour l'état de sommeil (p5js) (NICO)
-//2: Ajouter un animation GSAP pour la transition de l'état de sommeil à l'état de réveil (NICO)
+
 //3: CSS pour les boutons / liens
 //4: *bonus* dreaming texte qui change 
 
@@ -8,6 +7,7 @@ import { Link } from "react-router"; //(MAXIME)
 import { useEffect, useRef, useState } from "react"; 
 
 import {gsap} from "gsap"; //(NICO)
+
 import { SplitText } from 'gsap/SplitText'; //outil que je veux utiliser pour l'animation du texte (NICO)
 import { TextPlugin } from 'gsap/TextPlugin'; //outil que je veux utiliser pour transformation du contenu du texte (NICO)
 gsap.registerPlugin(SplitText); 
@@ -25,18 +25,12 @@ export default function Abri({ setRecoltesJour }) {
   const pageRef = useRef(null);
   const titleRef = useRef(null); //pour le gsap scatter animation du titre (NICO)
 
-  const canvasCase = useRef(null); //pas utilise
-  const canvas = useRef(null);
+  const container = useRef();    //(DANY)
+  const canvas = useRef(null);   //(DANY)
 
-  const nightReady = useRef(false); //trigger pour les visuels de nuit, faux par defaut (NICO)
+  const nightMix = useRef({ value: 0 });     // lerp pour la transition visuelle vers la nuit (NICO)
   
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
-  const sleepRef = useRef(sleep); //Créer une référence pour l'état de sommeil (NICO)
-
-  // Mettre à jour la référence de sommeil lorsque l'état change
-  useEffect(() => {
-    sleepRef.current = sleep;
-  }, [sleep]);
 
 
 
@@ -57,10 +51,15 @@ export default function Abri({ setRecoltesJour }) {
       ease: "back.in"
     })
     .to(pageRef.current,{
-      backgroundColor: "#000000",
+      backgroundColor: "#080322",
       duration:3,
       ease: "back.in"
     }, "<+=1")
+    .to(nightMix.current, {
+      value: 1,
+      duration: 3,
+      ease: "power1.inOut"
+    }, "<")
     .to(titleRef.current,{
       delay: .75,
       opacity: 1,
@@ -70,19 +69,15 @@ export default function Abri({ setRecoltesJour }) {
       ease: "back.out"
     })
 
-    //could be earlier / smoother (NICO)
-    .call(() => {
-      nightReady.current=true;
-    });
     return () => {
       timelineTitle.revert();
       split.revert();
-      nightReady.current = false;
   };
   // termination du "cleanup"/reset
   },[sleep]);
 
   // sketch p5.js du jour + canvas setup (DANY)
+  // nightMix (NICO)
   useEffect(() => {
     const sketch = (p) => {
       p.setup = () => {
@@ -91,33 +86,140 @@ export default function Abri({ setRecoltesJour }) {
       };
 
       p.draw = () => {
-        // Utiliser la référence de sommeil pour déterminer l'état actuel (NICO)
-        const sleeping = sleepRef.current;
+        const mix = (dayColor, nightColor) =>
+          p.lerpColor(p.color(dayColor), p.color(nightColor), nightMix.current.value);
+        const colors = {
+          background: mix("#83AE65", "#080322"),
+          camp: mix("#E8D2A0", "#756b52"),
+          path: mix("#CDB683", "#625742"),
+          trunk: mix("#795336", "#493a32"),
+          foliage: mix("#345C3B", "#1e392f"),
+          foliageLight: mix("#53834B", "#2d5140"),
+          foliageHighlight: mix("#79A55C", "#466044"),
+          shelter: mix("#AD794D", "#765940"),
+          planks: mix("#8C5F3D", "#594536"),
+          roof: mix("#684831", "#45372e"),
+          roofDetail: mix("#936B43", "#5d4937"),
+          window: mix("#EAD397", "#b39f6f"),
+          wood: mix("#825637", "#513b2c"),
+          woodLight: mix("#B68A55", "#735638"),
+          grass: mix("#527E42", "#354b31"),
+          outline: mix("#563B26", "#302921"),
+        };
+
         // Herbe
-        p.background("#83AE65"); 
+        p.background(colors.background);
 
-        // Sable
-        p.fill("#E8D2A0");
-        p.rect(100, 80, 440, 220);
+        // Terrain du campement
+        p.fill(colors.camp);
+        p.rect(100, 90, 440, 200);
+        p.rect(130, 65, 380, 250);
 
-        // Abri
-        p.fill("#94623F");
+        // Chemin
+        p.fill(colors.path);
+        p.rect(290, 290, 60, 70);
+
+        // Arbres
+        for (let x = 45; x < 600; x += 100) {
+          // Tronc
+          p.fill(colors.trunk);
+          p.rect(x + 12, 65, 9, 20);
+
+          // Feuillage
+          p.fill(colors.foliage);
+          p.rect(x, 40, 34, 30);
+          p.rect(x + 7, 30, 20, 35);
+
+          p.fill(colors.foliageLight);
+          p.rect(x + 5, 37, 24, 23);
+
+          p.fill(colors.foliageHighlight);
+          p.rect(x + 9, 34, 12, 12);
+        }
+
+        // Ombre de l'abri
+        p.fill(colors.path);
+        p.rect(210, 235, 220, 25);
+
+        // Structure de l'abri
+        p.fill(colors.shelter);
         p.rect(220, 130, 200, 120);
 
+        // Planches de bois
+        p.fill(colors.planks);
+
+        for (let y = 145; y < 250; y += 20) {
+          p.rect(220, y, 200, 4);
+        }
+
         // Toit
-        p.fill("#3D5941");
-        p.triangle(190, 130, 320, 40, 450, 130);
+        p.fill(colors.roof);
+        p.rect(190, 115, 260, 25);
+        p.rect(210, 90, 220, 25);
+        p.rect(240, 65, 160, 25);
+        p.rect(270, 40, 100, 25);
+
+        // Details du toit
+        p.fill(colors.roofDetail);
+        p.rect(200, 115, 240, 8);
+        p.rect(220, 90, 200, 8);
+        p.rect(250, 65, 140, 8);
 
         // Porte
-        p.fill("#563B26");
+        p.fill(colors.outline);
         p.rect(290, 180, 60, 70);
 
-        //visuels de la nuit
-        //test objet
-        if (nightReady.current){
-          p.fill("#000000")
-          p.rect(290, 180, 60, 70);
+        // Poignee
+        p.fill(colors.window);
+        p.rect(340, 215, 5, 5);
+
+        // Contours des fenetres
+        p.fill(colors.roof);
+        p.rect(235, 160, 35, 35);
+        p.rect(370, 160, 35, 35);
+
+        // Fenetres
+        p.fill(colors.window);
+        p.rect(240, 165, 25, 25);
+        p.rect(375, 165, 25, 25);
+
+        // Details des fenetres
+        p.fill(colors.roof);
+        p.rect(250, 165, 5, 25);
+        p.rect(240, 175, 25, 5);
+        p.rect(385, 165, 5, 25);
+        p.rect(375, 175, 25, 5);
+
+        // Coffre
+        p.fill(colors.wood);
+        p.rect(130, 225, 55, 35);
+
+        p.fill(colors.woodLight);
+        p.rect(125, 220, 65, 10);
+
+        p.fill(colors.window);
+        p.rect(152, 230, 10, 12);
+
+        // Reserve de bois
+        for (let x = 465; x <= 505; x += 20) {
+          p.fill(colors.wood);
+          p.rect(x, 245, 15, 35);
+
+          p.fill(colors.woodLight);
+          p.rect(x, 245, 15, 8);
         }
+
+        // Petites herbes
+        p.fill(colors.grass);
+
+        for (let y = 140; y < 350; y += 75) {
+          p.rect(25, y, 5, 12);
+          p.rect(33, y + 5, 5, 7);
+
+          p.rect(560, y, 5, 12);
+          p.rect(568, y + 5, 5, 7);
+        }
+
       };
     };
 
@@ -136,7 +238,7 @@ export default function Abri({ setRecoltesJour }) {
          </h1>
       </div>
     
-      <div ref={canvasCase}>
+      <div className="abri" ref={container}>
         <div ref={canvas} className={`abri-canvas ${sleep ? "sleeping" : ""}`} />
       </div>
 
@@ -157,3 +259,4 @@ export default function Abri({ setRecoltesJour }) {
 // https://gsap.com/resources/position-parameter/ positions timeline (NICO)
 // https://gsap.com/docs/v3/GSAP/CorePlugins/CSS css clear props (NICO)
 // https://gsap.com/docs/v3/GSAP/Timeline/call()/ call (NICO)
+// https://p5js.org/reference/p5/mix/ mix p5js (NICO)
