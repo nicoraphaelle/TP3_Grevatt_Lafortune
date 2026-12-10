@@ -1,18 +1,30 @@
 import { Link } from "react-router";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import gsap from "gsap";
+
 
 export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes,
     setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes, abriRenforce, setAbriRenforce,
     coinCuisine, setCoinCuisine }) {
 
     const boisRef = useRef(null);
+    const abriMessageRef = useRef(null);
+
+    useEffect(() => {
+        if (!abriRenforce) {
+            return;
+        }
+        const animation = gsap.fromTo(abriMessageRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 });
+        return () => {
+            animation.revert();
+        };
+    }, [abriRenforce]);
 
     function recolterBois() {
         if (recoltesJour.bois >= 4) { return; }
         setBois(quantitePrecedente => quantitePrecedente + 1);
         setRecoltesJour(quantitePrecedente => ({ ...quantitePrecedente, bois: quantitePrecedente.bois + 1 }));
-        gsap.fromTo(boisRef.current, {y: -8}, {y: 0, duration: 0.4, ease: "bounce.out"});
+        gsap.fromTo(boisRef.current, { y: -8 }, { y: 0, duration: 0.4, ease: "bounce.out" });
     }
 
     function recolterFibres() {
@@ -83,7 +95,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                         <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
                         <Link to="/abri">Aller à l'abri</Link>
                     </div>
-                    {abriRenforce && <p>Abri renforcé construit !</p>}
+                    {abriRenforce && <p ref={abriMessageRef}>Abri renforcé construit !</p>}
                     {coinCuisine && <p>Coin cuisine installé !</p>}
                     {abriRenforce && coinCuisine && <section>
                         <h2>Votre nouvelle vie commence !</h2>
