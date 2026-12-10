@@ -3,8 +3,7 @@ import NavigationIle from "../NavigationIle.jsx";
 
 //@MAXIME: fonction recoltesJour remplaces les fonctions boisRecoltesJour, fibresRecoltesJour et pierresRecoltesJour (NICO)
 //@MAXIME: neccessaire pour donne accès à l'état de recoltesJour et le modi dans le composant Sleep (NICO)
-export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes,
-    setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes, abriRenforce, setAbriRenforce }) {
+export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes, setCordes}) {
 
 
     //ces trois fonctions permettent de récolter les ressources de l'île, mais seulement jusqu'à un certain nombre par jour (NICO)
@@ -18,7 +17,6 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
         if (recoltesJour.fibres >= 4) { return; }
         setFibres(quantitePrecedente => quantitePrecedente + 1);
         setRecoltesJour(quantitePrecedente => ({ ...quantitePrecedente, fibres: quantitePrecedente.fibres + 1 }));
-        setCordeDecouverte(true);
     }
 
     function recolterPierres() {
@@ -28,51 +26,35 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
     }
 
     function fabriquerCorde() {
-        if (fibres < 2) { return; }
+        if (fibres < 2) {return; }
         setFibres(quantitePrecedente => quantitePrecedente - 2);
         setCordes(quantitePrecedente => quantitePrecedente + 1);
-        setConstructionsDecouvertes(true);
     }
-
-    function construireAbri() {
-        if (abriRenforce) { return; }
-        if (bois < 4 || cordes < 1) { return; }
-        if (!constructionsDecouvertes) { return; }
-        setBois(quantitePrecedente => quantitePrecedente - 4);
-        setCordes(quantitePrecedente => quantitePrecedente - 1);
-        setAbriRenforce(true);
-
-    }
-
     return (
         <main>
             <h1>Une nouvelle vie sur l'île</h1>
             <div className="gameHUD">
                 <div className="inventaire">
                     <h2>Inventaire</h2>
-                    {cordeDecouverte && <p>Recette découverte : corde — 2 fibres.</p>}
                     <ul className="ressources">
-                        <li>Bois {bois}</li>
+                        <li>Bois {bois}</li> 
                         <li>Fibres {fibres}</li>
                         <li>Pierres {pierres}</li>
                         <li>Cordes {cordes}</li>
                     </ul>
                 </div>
                 <div className="container">
-
+                    
                     <div className="actionBar">
-                        {constructionsDecouvertes && <button onClick={construireAbri} disabled={abriRenforce || bois < 4 ||
-                            cordes < 1}>Renforcer l’abri — 4 bois + 1 corde</button>}
                         <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
                         <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
                         <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
                         <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
                         <Link to="/abri">Aller à l'abri</Link>
                     </div>
-                    {abriRenforce && <p>Abri renforcé construit !</p>}
                     <NavigationIle setRecoltesJour={setRecoltesJour} />
                 </div>
-
+                
             </div>
         </main>
     );
