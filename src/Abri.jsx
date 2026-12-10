@@ -22,7 +22,7 @@ import Sleep from './components/Sleep.jsx' //(NICO)
 
 
 export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres,
-  pierres, setPierres, cordes, setCordes, cordeDecouverte, constructionsDecouvertes,
+  pierres, setPierres, cordes, setCordes, constructionsDecouvertes,
   setConstructionsDecouvertes, abriRenforce, setAbriRenforce, coinCuisine,
   setCoinCuisine }) {
 
@@ -33,15 +33,7 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
   const nightReady = useRef(false); //trigger pour les visuels de nuit, faux par defaut (NICO)
 
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
-  const sleepRef = useRef(sleep); //Créer une référence pour l'état de sommeil (NICO)
-
-  // Mettre à jour la référence de sommeil lorsque l'état change
-  useEffect(() => {
-    sleepRef.current = sleep;
-  }, [sleep]);
-
-
-
+ 
   //gsap scatter animation du titre, transition à l'état de sommeil (NICO)
   useEffect(() => {
     if (!sleep || !titleRef.current) return;
@@ -99,11 +91,11 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
         <DecorAbri />
       </div>
+      {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
       {!sleep && <Atelier bois={bois} setBois={setBois}
         fibres={fibres} setFibres={setFibres}
         pierres={pierres} setPierres={setPierres}
         cordes={cordes} setCordes={setCordes}
-        cordeDecouverte={cordeDecouverte}
         constructionsDecouvertes={constructionsDecouvertes}
         setConstructionsDecouvertes={setConstructionsDecouvertes}
         abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}

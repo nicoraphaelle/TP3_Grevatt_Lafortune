@@ -16,6 +16,7 @@ function AppRoutes() {
     pierres: 0,
   })
 
+  // Garde les ressources, les découvertes et les constructions quand on change de page (MAXIME)
   const [bois, setBois] = useState(0);
   const [fibres, setFibres] = useState(0);
   const [pierres, setPierres] = useState(0);
@@ -30,20 +31,16 @@ function AppRoutes() {
       <Route
         path="/"
         element={<App recoltesJour={recoltesJour} setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois}
-          fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes} setCordes={setCordes}
-          cordeDecouverte={cordeDecouverte} setCordeDecouverte={setCordeDecouverte} constructionsDecouvertes={constructionsDecouvertes}
-          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
-          coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine}
-        />}
+          fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres} cordes={cordes}
+          cordeDecouverte={cordeDecouverte} setCordeDecouverte={setCordeDecouverte} />}
       />
       <Route
         path="/abri"
         element={<Abri setRecoltesJour={setRecoltesJour} bois={bois} setBois={setBois}
           fibres={fibres} setFibres={setFibres} pierres={pierres} setPierres={setPierres}
-          cordes={cordes} setCordes={setCordes} cordeDecouverte={cordeDecouverte}
-          constructionsDecouvertes={constructionsDecouvertes}
-          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
-          coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
+          cordes={cordes} setCordes={setCordes} constructionsDecouvertes={constructionsDecouvertes}
+          setConstructionsDecouvertes={setConstructionsDecouvertes} abriRenforce={abriRenforce} 
+          setAbriRenforce={setAbriRenforce} coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
       />
     </Routes>
   )

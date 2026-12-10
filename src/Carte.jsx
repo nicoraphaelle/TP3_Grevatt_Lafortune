@@ -142,7 +142,6 @@ function Carte({ changerLieu }) {
 
   return (
     <div className="carte" ref={container}>
-      <h1>Une nouvelle vie sur l'île</h1>
 
       <div className="carte-zone">
 

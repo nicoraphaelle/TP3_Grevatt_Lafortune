@@ -1,8 +1,9 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 
+// Fabriquer des cordes et construire les améliorations du campement (MAXIME)
 export default function Atelier({ bois, setBois, fibres, setFibres, pierres, setPierres,
-    cordes, setCordes, cordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes,
+    cordes, setCordes, constructionsDecouvertes, setConstructionsDecouvertes,
     abriRenforce, setAbriRenforce, coinCuisine, setCoinCuisine }) {
 
     const abriMessageRef = useRef(null);
@@ -34,7 +35,7 @@ export default function Atelier({ bois, setBois, fibres, setFibres, pierres, set
         setCoinCuisine(true);
 
     }
-
+    // Fait apparaître le message quand on a renforcé l'abri (MAXIME)
     useEffect(() => {
         if (!abriRenforce) {
             return;
