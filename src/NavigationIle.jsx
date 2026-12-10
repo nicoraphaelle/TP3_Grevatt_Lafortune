@@ -2,7 +2,7 @@ import { useState } from "react";
 import Carte from "./Carte";
 import Abri from "./Abri";
 
-function NavigationIle() {
+function NavigationIle({setRecoltesJour}) {
   const [lieu, setLieu] = useState("carte");
 
   return (
@@ -20,7 +20,7 @@ function NavigationIle() {
       )}
 
       {lieu === "abri" && (
-        <Abri />
+        <Abri setRecoltesJour={setRecoltesJour} />
       )}
 
       {lieu !== "carte" && (

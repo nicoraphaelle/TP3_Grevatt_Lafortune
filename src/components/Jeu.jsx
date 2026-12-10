@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import NavigationIle from "../NavigationIle.jsx";
 
 //@MAXIME: fonction recoltesJour remplaces les fonctions boisRecoltesJour, fibresRecoltesJour et pierresRecoltesJour (NICO)
 //@MAXIME: neccessaire pour donne accès à l'état de recoltesJour et le modi dans le composant Sleep (NICO)
@@ -51,9 +52,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                         <button onClick={fabriquerCorde} disabled={fibres < 2}>Fabriquer une corde — 2 fibres</button>
                         <Link to="/abri">Aller à l'abri</Link>
                     </div>
-
-                    <div className= "canvasPlaceholder">
-                    </div>
+                    <NavigationIle setRecoltesJour={setRecoltesJour} />
                 </div>
                 
             </div>
