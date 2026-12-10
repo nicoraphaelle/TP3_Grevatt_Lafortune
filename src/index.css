@@ -7,6 +7,7 @@ main {
   flex-direction: column;
   align-items: center;
   margin-top: 3%;
+  
 }
 
 .gameHUD{
@@ -14,8 +15,9 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: start;
+    align-items: center;
     margin-top:20px;
+    
 }
 
 .inventaire {
@@ -59,8 +61,8 @@ main {
   display: flex;
   flex-direction: row;
   width: 100%;
-  gap:23px;
-  margin-right:10px;
+  gap:10px;
+  justify-content: center;
 }
 
 
