@@ -32,6 +32,14 @@ main {
   margin-top: 20px;
 }
 
+.controls button {
+  background-color: #E8D2A0;
+  color: #080322;
+  text-align: center;
+}
+
+ 
+
 .topText{
   display: flex;
   flex-direction: column;
@@ -44,4 +52,5 @@ h1{
   margin:0;
   gap:0;
   padding:0;
+  color: #080322;
 }

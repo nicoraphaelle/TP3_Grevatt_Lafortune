@@ -28,7 +28,8 @@ export default function Abri({ setRecoltesJour }) {
   const container = useRef();    //(DANY)
   const canvas = useRef(null);   //(DANY)
 
-  const nightMix = useRef({ value: 0 });     // lerp pour la transition visuelle vers la nuit (NICO)
+  const nightMix = useRef({ value: 0 });     // refs pour la transition visuelle vers la nuit (NICO)
+  const sleepButton = useRef(null);          
   
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
 
@@ -60,8 +61,13 @@ export default function Abri({ setRecoltesJour }) {
       duration: 3,
       ease: "power1.inOut"
     }, "<")
+    .to(sleepButton.current, {
+      backgroundColor: "#3adada",
+      color: "#080322",
+      duration: 3,
+      ease: "power1.inOut"
+    }, "<")
     .to(titleRef.current,{
-      delay: .75,
       opacity: 1,
       color: "#3adada",
       duration: 3,
@@ -92,10 +98,10 @@ export default function Abri({ setRecoltesJour }) {
           background: mix("#83AE65", "#080322"),
           camp: mix("#E8D2A0", "#756b52"),
           path: mix("#CDB683", "#625742"),
-          trunk: mix("#795336", "#493a32"),
+          tree: mix("#795336", "#493a32"),
           foliage: mix("#345C3B", "#1e392f"),
           foliageLight: mix("#53834B", "#2d5140"),
-          foliageHighlight: mix("#79A55C", "#466044"),
+          foliageLightest: mix("#79A55C", "#466044"),
           shelter: mix("#AD794D", "#765940"),
           planks: mix("#8C5F3D", "#594536"),
           roof: mix("#684831", "#45372e"),
@@ -122,7 +128,7 @@ export default function Abri({ setRecoltesJour }) {
         // Arbres
         for (let x = 45; x < 600; x += 100) {
           // Tronc
-          p.fill(colors.trunk);
+          p.fill(colors.tree);
           p.rect(x + 12, 65, 9, 20);
 
           // Feuillage
@@ -133,7 +139,7 @@ export default function Abri({ setRecoltesJour }) {
           p.fill(colors.foliageLight);
           p.rect(x + 5, 37, 24, 23);
 
-          p.fill(colors.foliageHighlight);
+          p.fill(colors.foliageLightest);
           p.rect(x + 9, 34, 12, 12);
         }
 
@@ -243,7 +249,7 @@ export default function Abri({ setRecoltesJour }) {
       </div>
 
       <div className="controls">
-        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} />
+        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
         {!sleep && <Link  to="/"> Retour à l'île </Link>}
       </div>
       
@@ -258,5 +264,4 @@ export default function Abri({ setRecoltesJour }) {
 // https://gsap.com/docs/v3/Eases/CustomEase/#description eases (NICO)
 // https://gsap.com/resources/position-parameter/ positions timeline (NICO)
 // https://gsap.com/docs/v3/GSAP/CorePlugins/CSS css clear props (NICO)
-// https://gsap.com/docs/v3/GSAP/Timeline/call()/ call (NICO)
 // https://p5js.org/reference/p5/mix/ mix p5js (NICO)
