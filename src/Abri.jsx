@@ -61,19 +61,19 @@ export default function Abri({ setRecoltesJour }) {
       duration: 3,
       ease: "power1.inOut"
     }, "<")
-    .to(sleepButton.current, {
-      backgroundColor: "#3adada",
-      color: "#080322",
-      duration: 3,
-      ease: "power1.inOut"
-    }, "<")
     .to(titleRef.current,{
       opacity: 1,
-      color: "#3adada",
+      color: "#84d3d3",
       duration: 3,
       text: "Vos rêves",
       ease: "back.out"
     })
+    .to(sleepButton.current, {
+      backgroundColor: "#84d3d3",
+      color: "#080322",
+      duration: 3,
+      ease: "power1.inOut"
+    }, "<")
 
     return () => {
       timelineTitle.revert();
@@ -96,7 +96,7 @@ export default function Abri({ setRecoltesJour }) {
           p.lerpColor(p.color(dayColor), p.color(nightColor), nightMix.current.value);
         const colors = {
           background: mix("#83AE65", "#080322"),
-          camp: mix("#E8D2A0", "#756b52"),
+          camp: mix("#E8D2A0", "#565275"),
           path: mix("#CDB683", "#625742"),
           tree: mix("#795336", "#493a32"),
           foliage: mix("#345C3B", "#1e392f"),
