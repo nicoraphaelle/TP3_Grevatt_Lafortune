@@ -3,7 +3,7 @@ import { Link } from "react-router";
 //@MAXIME: fonction recoltesJour remplaces les fonctions boisRecoltesJour, fibresRecoltesJour et pierresRecoltesJour (NICO)
 //@MAXIME: neccessaire pour donne accès à l'état de recoltesJour et le modi dans le composant Sleep (NICO)
 export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibres, setFibres, pierres, setPierres, cordes,
-    setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes, abriRenforce, setAbriRenforce }) {
+    setCordes, cordeDecouverte, setCordeDecouverte, constructionsDecouvertes, setConstructionsDecouvertes, abriRenforce, setAbriRenforce, coinCuisine, setCoinCuisine }) {
 
 
     //ces trois fonctions permettent de récolter les ressources de l'île, mais seulement jusqu'à un certain nombre par jour (NICO)
@@ -43,6 +43,17 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
 
     }
 
+     function construireCuisine() {
+        if (coinCuisine) { return; }
+        if (pierres < 2 || bois < 2 || cordes < 1) { return; }
+        if (!constructionsDecouvertes) { return; }
+        setBois(quantitePrecedente => quantitePrecedente - 2);
+        setCordes(quantitePrecedente => quantitePrecedente - 1);
+        setPierres(quantitePrecedente => quantitePrecedente -2);
+        setCoinCuisine(true);
+
+    }
+
     return (
         <main>
             <h1>Une nouvelle vie sur l'île</h1>
@@ -62,6 +73,8 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                     <div className="actionBar">
                         {constructionsDecouvertes && <button onClick={construireAbri} disabled={abriRenforce || bois < 4 ||
                             cordes < 1}>Renforcer l’abri — 4 bois + 1 corde</button>}
+                        {constructionsDecouvertes && <button onClick={construireCuisine} disabled={coinCuisine || pierres < 2 || bois < 2 ||
+                         cordes < 1}>Construire le coin cuisine — 2 pierres + 2 bois + 1 corde</button>}
                         <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
                         <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
                         <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>
@@ -69,6 +82,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                         <Link to="/abri">Aller à l'abri</Link>
                     </div>
                     {abriRenforce && <p>Abri renforcé construit !</p>}
+                    {coinCuisine && <p>Coin cuisine installé !</p>}
                     <div className="canvasPlaceholder">
                     </div>
                 </div>
