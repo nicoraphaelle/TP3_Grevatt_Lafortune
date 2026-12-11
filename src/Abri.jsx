@@ -10,7 +10,7 @@ import Atelier from "./components/Atelier.jsx";
 
 import { useEffect, useRef, useState } from "react";
 
-import {gsap} from "gsap"; //(NICO)
+import { gsap } from "gsap"; //(NICO)
 
 import { SplitText } from 'gsap/SplitText'; //outil que je veux utiliser pour l'animation du texte (NICO)
 import { TextPlugin } from 'gsap/TextPlugin'; //outil que je veux utiliser pour transformation du contenu du texte (NICO)
@@ -32,8 +32,8 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
   const titleRef = useRef(null); //pour le gsap scatter animation du titre (NICO)
 
   const nightMix = useRef({ value: 0 });     // refs pour la transition visuelle vers la nuit (NICO)
-  const sleepButton = useRef(null);          
-  
+  const sleepButton = useRef(null);
+
   const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
 
 
@@ -45,51 +45,48 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
     const timelineTitle = gsap.timeline();
     const split = new SplitText(titleRef.current, { type: "chars" });
     timelineTitle
-    .to(split.chars, {
-      x: () => gsap.utils.random(-300, 300),
-      y: () => gsap.utils.random(-300, 300),
-      rotation: () => gsap.utils.random(-360, 360),
-      opacity: 0,
-      stagger: 0.025,
-      duration: 3.5,
-      ease: "back.in"
-    })
-    .to(pageRef.current,{
-      backgroundColor: "#080322",
-      duration:3,
-      ease: "back.in"
-    }, "<+=1")
-    .to(nightMix.current, {
-      value: 1,
-      duration: 3,
-      ease: "power1.inOut"
-    }, "<")
-    .to(titleRef.current,{
-      opacity: 1,
-      color: "#84d3d3",
-      duration: 3,
-      text: "Vos rêves",
-      ease: "back.out"
-    })
-    .to(sleepButton.current, {
-      backgroundColor: "#84d3d3",
-      color: "#080322",
-      duration: 3,
-      ease: "power1.inOut"
-    }, "<")
+      .to(split.chars, {
+        x: () => gsap.utils.random(-300, 300),
+        y: () => gsap.utils.random(-300, 300),
+        rotation: () => gsap.utils.random(-360, 360),
+        opacity: 0,
+        stagger: 0.025,
+        duration: 3.5,
+        ease: "back.in"
+      })
+      .to(pageRef.current, {
+        backgroundColor: "#080322",
+        duration: 3,
+        ease: "back.in"
+      }, "<+=1")
+      .to(nightMix.current, {
+        value: 1,
+        duration: 3,
+        ease: "power1.inOut"
+      }, "<")
+      .to(titleRef.current, {
+        opacity: 1,
+        color: "#84d3d3",
+        duration: 3,
+        text: "Vos rêves",
+        ease: "back.out"
+      })
+      .to(sleepButton.current, {
+        backgroundColor: "#84d3d3",
+        color: "#080322",
+        duration: 3,
+        ease: "power1.inOut"
+      }, "<")
 
     return () => {
       timelineTitle.revert();
       split.revert();
-  };
-  // termination du "cleanup"/reset
-  },[sleep]);
+    };
+    // termination du "cleanup"/reset
+  }, [sleep]);
 
   return (
     <main className="page-abri" ref={pageRef}>
-      <div className="turn">
-                    <h2> Veuillez mettre votre appareil en mode paysage pour explorer l'île! </h2>
-      </div>
       <div className="case">
         <div>
           <h1 ref={titleRef}>
@@ -99,27 +96,27 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
             <DecorAbri nightMix={nightMix} />
           </div>
         </div>
-      <section className="actions">
-        {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
-        {!sleep && <Atelier bois={bois} setBois={setBois}
-        fibres={fibres} setFibres={setFibres}
-        pierres={pierres} setPierres={setPierres}
-        cordes={cordes} setCordes={setCordes}
-        constructionsDecouvertes={constructionsDecouvertes}
-        setConstructionsDecouvertes={setConstructionsDecouvertes}
-        abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
-        coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
-        <div className="controlsContainer">
-          <h2>Actions</h2>
-        <div className="controls">
-          <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
-          {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}
+        <section className="actions">
+          {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
+          {!sleep && <Atelier bois={bois} setBois={setBois}
+            fibres={fibres} setFibres={setFibres}
+            pierres={pierres} setPierres={setPierres}
+            cordes={cordes} setCordes={setCordes}
+            constructionsDecouvertes={constructionsDecouvertes}
+            setConstructionsDecouvertes={setConstructionsDecouvertes}
+            abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
+            coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
+          <div className="controlsContainer">
+            <h2>Actions</h2>
+            <div className="controls">
+              <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
+              {!sleep && <Link className="buttonLook" to="/"> Retour à l'île </Link>}
+            </div>
           </div>
-        </div>
-        
-      </section>
-      
-    </div>
+
+        </section>
+
+      </div>
     </main>
   )
 }

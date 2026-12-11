@@ -129,23 +129,6 @@ button, .buttonLook{
   box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
 }
 
-@media (orientation: portrait){
-  .turn{
-    display: block;
-    background-color: rgb(214, 58, 58);
-    color:antiquewhite;
-  }
-  .inventaire{
-    display:none;
-  }
-  .actionBar{
-    display:none;
-  }
-  .gameHUD{
-    display: none;
-  }
-}
-
 @media (width<1000px) and (orientation: landscape){ 
   .inventaire{
     scale: 75%
@@ -250,4 +233,49 @@ button, .buttonLook{
   color: #555555;
   box-shadow: none;
   cursor: not-allowed;
+}
+
+/* Permet de jouer sur l'île avec un petit écran (MAXIME) */
+main.page-ile {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 24px 12px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .page-ile .gameHUD {
+    width: 100%;
+  }
+
+  .page-ile .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-ile .zone-ile {
+    flex: none;
+    width: 100%;
+  }
+
+  .page-ile .inventaire {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .page-ile .ressources {
+    grid-template-columns: repeat(2, 80px);
+  }
+
+  .page-ile .zone-ile > h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Garde le texte des ressources lisible (MAXIME) */
+.resource-tile span {
+  color: #E8D2A0;
 }

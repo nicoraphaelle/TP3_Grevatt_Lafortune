@@ -41,7 +41,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
     }
 
     return (
-        <main>
+        <main className="page-ile">
             <div className="gameHUD">
                 <div className="container">
                     <div className="actionBar">
