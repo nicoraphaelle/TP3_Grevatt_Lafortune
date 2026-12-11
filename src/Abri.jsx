@@ -97,8 +97,9 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
       <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
         <DecorAbri nightMix={nightMix} />
       </div>
-      {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
-      {!sleep && <Atelier bois={bois} setBois={setBois}
+      <section className="actions">
+        {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
+        {!sleep && <Atelier bois={bois} setBois={setBois}
         fibres={fibres} setFibres={setFibres}
         pierres={pierres} setPierres={setPierres}
         cordes={cordes} setCordes={setCordes}
@@ -106,10 +107,16 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
         setConstructionsDecouvertes={setConstructionsDecouvertes}
         abriRenforce={abriRenforce} setAbriRenforce={setAbriRenforce}
         coinCuisine={coinCuisine} setCoinCuisine={setCoinCuisine} />}
-      <div className="controls">
-        <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
-        {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}
-      </div>
+        <div className="controlsContainer">
+          <h2>Actions</h2>
+        <div className="controls">
+          <Sleep sleep={sleep} setSleep={setSleep} setRecoltesJour={setRecoltesJour} buttonRef={sleepButton} />
+          {!sleep && <Link className="buttonLook"  to="/"> Retour à l'île </Link>}
+          </div>
+        </div>
+        
+      </section>
+      
     </div>
     </main>
   )

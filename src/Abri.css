@@ -2,6 +2,11 @@ body{
   margin: 0;
 }
 
+*{
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  color: #080322;
+}
+
 .abri {
   text-align: center;
   padding: 20px;
@@ -28,11 +33,15 @@ main {
   max-width: 100vw;
 }
 
+.controlsContainer{
+  margin-top: 20px;
+}
 .controls {
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
   gap:1px;
+  margin-bottom: 5%;
 }
 
 .controls button, .controls .buttonLook {
@@ -53,40 +62,6 @@ h1{
   color: #080322;
 }
 
-@media (orientation: portrait){
-  .turn{
-    display: block;
-    background-color: rgb(214, 58, 58);
-    color:antiquewhite;
-  }
-  .inventaire{
-    display:none;
-  }
-  .actionBar{
-    display:none;
-  }
-  .gameHUD{
-    display: none;
-  }
-}
-@media (900px<width<1000px) and (orientation: landscape){
-  .case{
-    scale:75%;
-    margin-top: 0;
-  }
-}
-@media (800px<width<900px) and (orientation: landscape){
-  .case{
-    scale:70%;
-    margin-top: 0;
-  }
-}
-@media (600px<width<800px) and (orientation: landscape){
-  .case{
-    scale:65%;
-    margin-top: 0;
-  }
-}
 
 main.page-abri {
   width: 100%;
@@ -125,4 +100,47 @@ main.page-abri {
 .page-abri .controls button,
 .page-abri .controls .buttonLook {
   padding: 10px 16px;
+}
+
+.actions{
+  display:flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  margin-left: 5.5%;
+  width:89%;
+}
+
+@media (orientation: portrait){
+  .turn{
+    display: block;
+    background-color: rgb(214, 58, 58);
+    color:antiquewhite;
+  }
+  .inventaire{
+    display:none;
+  }
+  .actionBar{
+    display:none;
+  }
+  .gameHUD{
+    display: none;
+  }
+}
+@media (900px<width<1000px) and (orientation: landscape){
+  .case{
+    scale:75%;
+    margin-top: 0;
+  }
+}
+@media (800px<width<900px) and (orientation: landscape){
+  .case{
+    scale:70%;
+    margin-top: 0;
+  }
+}
+@media (600px<width<800px) and (orientation: landscape){
+  .case{
+    scale:65%;
+    margin-top: 0;
+  }
 }

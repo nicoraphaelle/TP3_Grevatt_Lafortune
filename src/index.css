@@ -1,4 +1,12 @@
 /* par NICO */
+*{
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  color: #080322;
+}
+
+button{
+  font-size: medium;
+}
 
 main {
   text-align: center;
