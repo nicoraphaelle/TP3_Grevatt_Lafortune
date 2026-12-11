@@ -47,7 +47,9 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
                     <div className="actionBar">
                         <div className="inventaire">
                             <h2>Inventaire</h2>
-                            {cordeDecouverte && <p>Recette découverte : corde — 2 fibres.</p>}
+                            <div className="discovery">
+                                {cordeDecouverte && <p>Recette découverte : corde — 2 fibres.</p>}
+                            </div>
                             <div className="ressources">
                                 <div className="resource-tile">
                                     <span>Bois</span>
