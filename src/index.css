@@ -142,14 +142,79 @@ button, .buttonLook{
 }
 /* Change la couleur et fait monter les boutons quand on passe la souris dessus (MAXIME) */
 .actionBar button,
-.atelier button {
+.atelier button,
+.bouton-abri {
   transition: background-color 0.2s, transform 0.2s;
 }
 
 .actionBar button:hover:not(:disabled),
-.atelier button:hover:not(:disabled) {
+.atelier button:hover:not(:disabled), 
+.bouton-abri:hover {
   background-color: #ffffff;
   color: #222222;
   transform: translateY(-3px);
   cursor: pointer;
+}
+
+/* Replace l'inventaire, les boutons et la carte après le merge (MAXIME) */
+.gameHUD .container {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.gameHUD .actionBar {
+  width: auto;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gameHUD .inventaire {
+  height: auto;
+  margin-top: 0;
+}
+
+.gameHUD .carte {
+  width: 640px;
+  max-width: 100%;
+  padding: 0;
+}
+
+.gameHUD .carte canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Centre les boutons avec la carte de l'île (MAXIME) */
+.zone-ile {
+  width: 640px;
+  max-width: 100%;
+}
+
+.carte-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.zone-ile > .actionBar {
+  margin-top: 16px;
+  justify-content: center;
+}
+
+/* Laisse un espace entre le titre et le bouton de l'abri (MAXIME) */
+.zone-ile > h1 {
+  margin-bottom: 20px;
+}
+
+/* Grise les boutons qu'on ne peut pas utiliser (MAXIME) */
+.actionBar button:disabled,
+.atelier button:disabled {
+  background-color: #cccccc;
+  color: #555555;
+  box-shadow: none;
+  cursor: not-allowed;
 }

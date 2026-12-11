@@ -86,7 +86,7 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
   },[sleep]);
 
   return (
-    <main ref={pageRef} >
+    <main className="page-abri" ref={pageRef}>
       <div className="turn">
                     <h2> Veuillez mettre votre appareil en mode paysage pour explorer l'île! </h2>
       </div>

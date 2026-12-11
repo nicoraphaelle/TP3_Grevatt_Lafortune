@@ -142,16 +142,16 @@ function Carte({ changerLieu }) {
 
   return (
     <div className="carte" ref={container}>
-<<<<<<< HEAD
-      
-=======
->>>>>>> maximelaf
 
       <div className="carte-zone">
-
+        <button
+          className="bouton-abri"
+          onClick={() => changerLieu("abri")}>
+          L'abri
+        </button>
         <div ref={canvas}></div>
 
-        
+
 
       </div>
     </div>
@@ -159,29 +159,3 @@ function Carte({ changerLieu }) {
 }
 
 export default Carte;
-
-//COMMENTED OUT (conflit de syst. navigation) (NICO)
-
-//<h1>Une nouvelle vie sur l'île</h1>
-
-      /*<button
-          className="bouton-plage"
-          onClick={() => changerLieu("plage")}
-        >
-          La plage
-        </button>
-
-        <button
-          className="bouton-interieur"
-          onClick={() => changerLieu("interieur")}
-        >
-          L'intérieur
-        </button>
-
-        <button
-          className="bouton-abri"
-          onClick={() => changerLieu("abri")}
-        >
-          L'abri
-        </button>
-      */

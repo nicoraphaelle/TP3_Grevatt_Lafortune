@@ -1,4 +1,4 @@
-export default function Sleep({ sleep, setSleep, setRecoltesJour }) {
+export default function Sleep({ sleep, setSleep, setRecoltesJour, buttonRef }) {
     function toggleSleep() {
         if (!sleep) {
             // sleep est un toggle/boolean
