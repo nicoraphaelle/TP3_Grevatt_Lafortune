@@ -10,7 +10,7 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
     const boisRef = useRef(null);
     const naviguer = useNavigate();
 
-    // Aller à l'abri en cliquant sur le bouton de la carte (MAXIME)
+// Aller à l'abri avec le bouton L'abri (MAXIME)
     function changerLieu(destination) {
         if (destination === "abri") {
             naviguer("/abri");

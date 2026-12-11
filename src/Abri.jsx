@@ -5,9 +5,6 @@ import Atelier from "./components/Atelier.jsx";
 
 //page "Abri" pour la deuxième environnement du site (NICO)
 
-//3: CSS pour les boutons / liens
-//4: *bonus* dreaming texte qui change 
-
 import { useEffect, useRef, useState } from "react";
 
 import { gsap } from "gsap"; //(NICO)
@@ -34,7 +31,7 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
   const nightMix = useRef({ value: 0 });     // refs pour la transition visuelle vers la nuit (NICO)
   const sleepButton = useRef(null);
 
-  const [sleep, setSleep] = useState(false); //migration de l'état de sommeil vers le composant Sleep.jsx (NICO)
+  const [sleep, setSleep] = useState(false); // Indique si le joueur dort ou non (NICO)
 
 
 

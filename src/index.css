@@ -22,15 +22,6 @@ main {
   
 }
 
-.turn{
-  display: none;
-  text-align: left;
-  padding: 10px;
-  margin:10px;
-}
-
-
-
 .gameHUD{
     width:80%;
     display: flex;
@@ -94,7 +85,6 @@ main {
 .container {
   display: flex;
   flex-direction: row;
-  align-items: space-evenly;
   margin-bottom: auto;
   flex-wrap: nowrap;
 }
@@ -105,12 +95,6 @@ main {
   width: 100%;
   gap:10px;
   justify-content: center;
-}
-
-.title{
-  position:relative;
-  margin:0;
-  padding:10px;
 }
 
 h1{

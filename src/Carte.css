@@ -10,23 +10,3 @@
   height: auto ;
   margin: auto;
 }
-
-.navigation {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.navigation button {
-  background-color: #94623F;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  cursor: pointer;
-}
-
-.navigation button:hover {
-  background-color: #3D5941;
-}
