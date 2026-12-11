@@ -162,7 +162,7 @@ function DecorAbri({nightMix}) {
     const dessin = new p5(sketch, canvas.current);
 
     return () => dessin.remove();
-  }, []);
+  }, [nightMix]);
 
   // Animation GSAP de l'abri
   useGSAP(() => {
