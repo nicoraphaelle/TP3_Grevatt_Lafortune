@@ -142,3 +142,22 @@ main.page-abri {
     margin-top: 0;
   }
 }
+
+/* Rapproche le décor, les crafts et les actions (MAXIME) */
+.page-abri .abri {
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.page-abri .atelier {
+  margin-top: 0;
+}
+
+.page-abri .controlsContainer {
+  margin-top: 0;
+}
+
+.page-abri .controls {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
