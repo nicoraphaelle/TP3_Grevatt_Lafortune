@@ -72,8 +72,9 @@ export default function Jeu({ recoltesJour, setRecoltesJour, bois, setBois, fibr
 
                     <div className="zone-ile">
                         <h1>Une nouvelle vie sur l'île</h1>
-                        <Carte changerLieu={changerLieu} />
+                        <Carte />
                          <div className="actionBar">
+                        <button className="bouton-abri" onClick={() => changerLieu("abri")}>L'abri</button>
                         <button onClick={recolterBois} disabled={recoltesJour.bois >= 4}>Récolter du bois</button>
                         <button onClick={recolterFibres} disabled={recoltesJour.fibres >= 4}>Récolter des fibres</button>
                         <button onClick={recolterPierres} disabled={recoltesJour.pierres >= 2}>Récolter de la pierre</button>

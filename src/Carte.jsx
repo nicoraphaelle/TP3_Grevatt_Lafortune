@@ -7,7 +7,7 @@ import "./Carte.css";
 
 gsap.registerPlugin(useGSAP);
 
-function Carte({ changerLieu }) {
+function Carte() {
   const container = useRef();
   const canvas = useRef(null);
 
@@ -144,11 +144,6 @@ function Carte({ changerLieu }) {
     <div className="carte" ref={container}>
 
       <div className="carte-zone">
-        <button
-          className="bouton-abri"
-          onClick={() => changerLieu("abri")}>
-          L'abri
-        </button>
         <div ref={canvas}></div>
 
 
