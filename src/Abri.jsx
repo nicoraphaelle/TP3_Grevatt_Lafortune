@@ -91,12 +91,14 @@ export default function Abri({ setRecoltesJour, bois, setBois, fibres, setFibres
                     <h2> Veuillez mettre votre appareil en mode paysage pour explorer l'île! </h2>
       </div>
       <div className="case">
-        <h1 ref={titleRef}>
-          Votre Abri
-        </h1>
-      <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
-        <DecorAbri nightMix={nightMix} />
-      </div>
+        <div>
+          <h1 ref={titleRef}>
+            Votre Abri
+          </h1>
+          <div className={`abri-canvas ${sleep ? "sleeping" : ""}`}>
+            <DecorAbri nightMix={nightMix} />
+          </div>
+        </div>
       <section className="actions">
         {/* Affiche les crafts dans l'abri quand on ne dort pas (MAXIME) */}
         {!sleep && <Atelier bois={bois} setBois={setBois}

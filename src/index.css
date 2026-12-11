@@ -47,7 +47,8 @@ main {
     width: auto;
   }
 
-  //aide pour la mobile (NICO)
+  /*aide pour la mobile (NICO)
+  ref: https://developer.mozilla.org/en-US/docs/Web/CSS/flex */
 
 @media (width<1000px) {
   .gameHUD{
