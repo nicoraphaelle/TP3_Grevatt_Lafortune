@@ -41,6 +41,14 @@ main {
     
 }
 
+.gameHUD .zone-ile {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+
+  //aide pour la mobile (NICO)
+
 @media (width<1000px) {
   .gameHUD{
     width:100%;
@@ -86,6 +94,7 @@ main {
   flex-direction: row;
   align-items: space-evenly;
   margin-bottom: auto;
+  flex-wrap: nowrap;
 }
 
 .actionBar {
@@ -135,10 +144,20 @@ button, .buttonLook{
     display: none;
   }
 }
+
+@media (width<1000px) and (orientation: landscape){ 
+  .inventaire{
+    scale: 75%
+  }
+}
 @media (900px<width<1000px) and (orientation: landscape){
   .gameHUD{
-    scale:90%;
+    scale:80%;
     margin-top: 0;
+  }
+  .inventaire{
+    scale: 65%;
+    margin-bottom:80px;
   }
 }
 @media (800px<width<900px) and (orientation: landscape){
